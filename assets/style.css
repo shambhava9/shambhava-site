@@ -8,7 +8,7 @@
    COLOUR professional: white paper, riso blue, ink; personal: riso yellow, pink, orange, purple, mint; ink #1B1B3A
    TYPE professional: Young Serif titles + Zen Kaku Gothic New; personal: Dela Gothic One + M PLUS Rounded 1c; signature: a hand-drawn single-line path
    LAYOUT full-screen scenes, 1180px content, two columns on laptop, one on phone */
-:root{--ink:#1B1B3A;--yellow:#FFE07C;--sun:#F7CD55;--blue:#C9D8EC;--blue2:#B2C5E1;--pink:#F59EC9;--orange:#FF6C2F;--purple:#765BA7;--purple2:#5B4794;--aqua:#5EC8E5;--mint:#82D8D5;--white:#FFFFFF;--g:max(5vw,16px);color-scheme:light}
+:root{--ink:#1B1B3A;--yellow:#FEE186;--sun:#F7D26F;--blue:#C4DCF7;--blue2:#B2CDEE;--pink:#FABAD8;--orange:#F9BB96;--purple:#806BAF;--purple2:#68579D;--aqua:#9DE0EA;--mint:#AFEAE5;--white:#FFFFFF;--g:max(5vw,16px);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--yellow);color:var(--ink);font:17px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -421,4 +421,4 @@ button{font:inherit;color:inherit}
 .key:nth-child(3n){--tx:45%;--tr:-2deg}
 #contactWork .key .big{font:400 clamp(21px,2vw,26px)/1.15 "Young Serif",Georgia,serif}
 #contactPersonal .key{--hl:rgba(245,158,201,.5);padding-left:42px;background:linear-gradient(90deg,transparent 26px,#F29BA6 26px 27.5px,transparent 27.5px),repeating-linear-gradient(#fff 0 25px,#C5DCF0 25px 26px) 0 6px,#fff}
-#contactPersonal .key .big{font:700 clamp(30px,2.7vw,36px)/1 "Caveat","Comic Sans MS",cursive}
+#contactPersonal .key .big{font:800 clamp(21px,1.9vw,25px)/1.15 "M PLUS Rounded 1c",system-ui,sans-serif}
