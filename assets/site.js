@@ -421,7 +421,8 @@ function wind(){
 }
 const MOB=matchMedia('(max-width:600px)');
 papers.filter(p=>p.hero).forEach(p=>{
-  const el=p.el;el.setAttribute('draggable','false');
+  const el=p.el;
+  el.insertAdjacentHTML('beforeend',`<span class="nhint" aria-hidden="true">${el.classList.contains('soon')?'Drag me around':'Click to open, drag to move'}</span>`);el.setAttribute('draggable','false');
   el.addEventListener('pointerdown',e=>{if(e.button||MOB.matches)return;el.setPointerCapture(e.pointerId);const r=el.getBoundingClientRect();p.down={x:e.clientX,y:e.clientY,dx:p.dx,dy:p.dy,lx:e.clientX,lt:performance.now()};p.gx=e.clientX-(r.left+r.width/2);p.wasDrag=false});
   el.addEventListener('pointermove',e=>{
     if(!p.down)return;const d=p.down,mvd=Math.hypot(e.clientX-d.x,e.clientY-d.y);
