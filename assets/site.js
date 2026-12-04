@@ -30,7 +30,7 @@ const get=path=>path.split('.').reduce((o,k)=>o==null?o:o[k],SITE);
 document.querySelectorAll('[data-c]').forEach(el=>{const v=get(el.dataset.c);if(v!=null)el.textContent=v});
 document.querySelectorAll('[data-img]').forEach(el=>{const v=get(el.dataset.img);if(v)el.dataset.src=v});
 $('vicT').textContent=(SITE.name.full||'').split(' ')[0];
-const link=(l,cls)=>`<a class="${cls}" href="${esc(l.url)}">${esc(l.label)}</a>`;
+const link=(l,cls)=>`<a class="${cls}" href="${esc(l.url)}"><span>${esc(l.label)}</span></a>`;
 $('workLinks').innerHTML=(SITE.work.links||[]).map(l=>link(l,'pbtn')).join('');
 $('cvBtn').href=SITE.cv.file||'files/cv.pdf';
 $('pubs').innerHTML=(SITE.research.publications||[]).map(p=>`<div class="pub"><p class="t">${esc(p.title)}</p><p>${esc(p.authors).replace(esc(SITE.name.full),'<strong>$&</strong>')}</p><p>${esc(p.venue)}</p>${(p.links||[]).length?`<div class="pbtns" style="margin-top:16px">${p.links.map(l=>link(l,'pbtn')).join('')}</div>`:''}</div>`).join('');

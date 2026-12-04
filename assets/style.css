@@ -8,7 +8,7 @@
    COLOUR professional: white paper, riso blue, ink; personal: riso yellow, pink, orange, purple, mint; ink #1B1B3A
    TYPE professional: Young Serif titles + Zen Kaku Gothic New; personal: Dela Gothic One + M PLUS Rounded 1c; signature: a hand-drawn single-line path
    LAYOUT full-screen scenes, 1180px content, two columns on laptop, one on phone */
-:root{--ink:#1B1B3A;--yellow:#F6E6A4;--sun:#EDD48A;--blue:#C9D8EC;--blue2:#B2C5E1;--pink:#FF48B0;--orange:#FF6C2F;--purple:#765BA7;--purple2:#5B4794;--aqua:#5EC8E5;--mint:#82D8D5;--white:#FFFFFF;--g:max(5vw,16px);color-scheme:light}
+:root{--ink:#1B1B3A;--yellow:#FFE07C;--sun:#F7CD55;--blue:#C9D8EC;--blue2:#B2C5E1;--pink:#EE6AAB;--orange:#FF6C2F;--purple:#765BA7;--purple2:#5B4794;--aqua:#5EC8E5;--mint:#82D8D5;--white:#FFFFFF;--g:max(5vw,16px);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--yellow);color:var(--ink);font:17px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -40,9 +40,10 @@ button{font:inherit;color:inherit}
 .pro h3{font:700 clamp(19px,1.7vw,22px)/1.35 "Zen Kaku Gothic New",system-ui,sans-serif;margin:0 0 14px;letter-spacing:-.01em}
 .pro .lede{font-size:clamp(19px,1.65vw,22px);line-height:1.7;margin:0}
 .pbtns{display:flex;flex-wrap:wrap;gap:18px 16px;margin-top:34px}
-.pbtn{display:inline-flex;align-items:center;padding:10px 16px 11px;background:#fff;color:var(--ink);font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;border:2.5px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);transition:transform .3s cubic-bezier(.3,1.8,.5,1),box-shadow .3s cubic-bezier(.3,1.8,.5,1),background .2s,color .2s}
-.pbtn:hover,.pbtn:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);background:var(--ink);color:#fff}
-.pbtn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.pbtn{position:relative;display:inline-flex;align-items:center;padding:11px 20px 12px 16px;background:#fff;color:var(--ink);font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;box-shadow:0 1px 1px rgba(27,27,58,.14),0 10px 12px -9px rgba(27,27,58,.55);transform:rotate(var(--r,-1deg));transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.pbtn:nth-child(2n){--r:1.1deg}.pbtn:nth-child(3n){--r:-.4deg}
+.pbtn:hover,.pbtn:focus-visible{transform:rotate(0) translateY(-3px);box-shadow:0 2px 2px rgba(27,27,58,.12),0 18px 18px -10px rgba(27,27,58,.5)}
+.pbtn:active{transform:rotate(0) translateY(1px);box-shadow:0 1px 1px rgba(27,27,58,.2),0 4px 5px -3px rgba(27,27,58,.45)}
 .menu{list-style:none;margin:0;padding:0 0 0 30px;position:relative}
 .menu li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:2px 20px;padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
 .menu li:last-child{border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent)}
@@ -91,7 +92,7 @@ button{font:inherit;color:inherit}
 @media (min-width:900px){.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:center}.hiline{grid-column:1/-1}}
 .go{display:flex;gap:clamp(20px,2.6vw,34px);margin-top:30px;flex-wrap:wrap;align-items:flex-start}
 .paper{position:relative;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;width:clamp(148px,12.5vw,172px);padding:20px 15px 15px;text-decoration:none;color:var(--ink);background:#fff;transform-origin:50% 6px;will-change:transform;box-shadow:0 1px 1px rgba(27,27,58,.14),0 14px 16px -12px rgba(27,27,58,.6)}
-.paper::after{content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;background:linear-gradient(315deg,#E9D38E 0 50%,#E6E2D6 50%);transition:width .3s,height .3s}
+.paper::after{content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;background:linear-gradient(315deg,var(--c1,#FFE07C) 0 50%,#E6E2D6 50%);transition:width .3s,height .3s}
 .paper:hover::after,.paper:focus-visible::after{width:32px;height:32px}
 .p-per{background:none;padding:0;box-shadow:none;filter:drop-shadow(0 1px 1px rgba(27,27,58,.2)) drop-shadow(0 10px 7px rgba(27,27,58,.3))}
 .p-per::after{display:none}
@@ -156,8 +157,8 @@ button{font:inherit;color:inherit}
 .vic .ipa{margin:12px auto 0;font:500 19px/1.4 "Zen Kaku Gothic New","Noto Sans","Segoe UI",system-ui,sans-serif}
 .vic .ipa span{display:block;font-size:16px;font-weight:700;opacity:.8}
 .vic .mean{margin:12px auto 18px;font-size:17px;font-weight:700}
-.vic button{background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);padding:10px 22px 11px;font:400 16px/1 "Dela Gothic One","Arial Black",sans-serif;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.8,.5,1),box-shadow .3s cubic-bezier(.3,1.8,.5,1),background .2s,color .2s}
-.vic button:hover,.vic button:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);background:var(--ink);color:#fff}
+.vic button{position:relative;background:#fff;color:var(--ink);border:0;padding:11px 24px 12px;font:400 16px/1 "Dela Gothic One","Arial Black",sans-serif;cursor:pointer;box-shadow:0 1px 1px rgba(27,27,58,.14),0 10px 12px -9px rgba(27,27,58,.55);transform:rotate(-1deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.vic button:hover,.vic button:focus-visible{transform:rotate(0) translateY(-3px);box-shadow:0 2px 2px rgba(27,27,58,.12),0 18px 18px -10px rgba(27,27,58,.5)}
 .hint{position:absolute;left:var(--g);right:var(--g);bottom:14px;z-index:2;display:flex;justify-content:flex-end;align-items:center;gap:12px;font-size:15px;font-weight:700;margin:0}
 .hint button.on{opacity:1;pointer-events:auto}
 .hint button{opacity:0;pointer-events:none;transition:opacity .3s;background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;font-weight:700}
@@ -314,9 +315,10 @@ button{font:inherit;color:inherit}
 .tfreset{display:block;margin:-30px 0 26px;background:none;border:0;padding:8px 0;font-weight:700;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;opacity:0;pointer-events:none;transition:opacity .3s}
 .tfreset.on{opacity:1;pointer-events:auto}
 .keys{display:grid;gap:16px}
-.key{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 18px;padding:16px 20px 17px;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 var(--ink);text-decoration:none;transition:transform .35s cubic-bezier(.3,1.8,.5,1),box-shadow .35s cubic-bezier(.3,1.8,.5,1),background .2s,color .2s}
-.key:hover,.key:focus-visible{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink);background:var(--ink);color:#fff}
-.key:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.key{position:relative;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 18px;padding:16px 22px 17px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 1px 1px rgba(27,27,58,.14),0 10px 12px -9px rgba(27,27,58,.55);transform:rotate(var(--r,-.5deg));transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.key:nth-child(2n){--r:.6deg}
+.key:hover,.key:focus-visible{transform:rotate(0) translateY(-3px);box-shadow:0 2px 2px rgba(27,27,58,.12),0 18px 18px -10px rgba(27,27,58,.5)}
+.key:active{transform:rotate(0) translateY(1px);box-shadow:0 1px 1px rgba(27,27,58,.2),0 4px 5px -3px rgba(27,27,58,.45)}
 .key .big{font:400 clamp(22px,2.4vw,30px)/1.1 "Dela Gothic One","Arial Black",sans-serif}
 .key .to{font-size:15px;font-weight:700;overflow-wrap:anywhere}
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px)}
@@ -327,8 +329,8 @@ button{font:inherit;color:inherit}
 .sn-m{background:var(--mint)}
 .sn-a{background:#CDBDF2}
 .sn-m b,.sn-a b{font:700 clamp(24px,2vw,28px)/1.05 "Caveat","Comic Sans MS",cursive;overflow-wrap:anywhere}
-.sn-m::after{background:linear-gradient(315deg,#E9D38E 0 50%,#5FB9B5 50%)}
-.sn-a::after{background:linear-gradient(315deg,#E9D38E 0 50%,#A792D9 50%)}
+.sn-m::after{background:linear-gradient(315deg,var(--c1,#FFE07C) 0 50%,#5FB9B5 50%)}
+.sn-a::after{background:linear-gradient(315deg,var(--c1,#FFE07C) 0 50%,#A792D9 50%)}
 .sn:nth-child(even) .tape{transform:rotate(5deg)}
 .links{display:grid;gap:12px}
 .links a{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 20px;padding:16px 24px 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;transition:transform .45s cubic-bezier(.3,1.8,.5,1)}
@@ -396,9 +398,19 @@ button{font:inherit;color:inherit}
 /* post-its: underlined title, highlighter on hover, "click or drag" hint */
 .paper:not(.soon) b{display:inline;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;background:linear-gradient(var(--hl,rgba(240,205,90,.75)),var(--hl,rgba(240,205,90,.75))) no-repeat 0 88%/0% 46%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .35s ease}
 .paper:not(.soon):hover b,.paper:not(.soon):focus-visible b{background-size:100% 46%}
-.p-per{--hl:rgba(255,72,176,.3)}
+.p-per{--hl:rgba(238,106,171,.3)}
 .sn-j{--hl:rgba(130,216,213,.85)}
 .nhint{position:absolute;left:50%;top:-34px;z-index:2;transform:translate(-50%,4px);white-space:nowrap;background:var(--ink);color:#fff;font:700 12px/1 "M PLUS Rounded 1c",system-ui,sans-serif;padding:6px 10px 7px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s}
 .paper:hover .nhint{opacity:1;transform:translate(-50%,0)}
 .paper.peel .nhint{opacity:0}
 @media (max-width:600px){.nhint{display:none}}
+
+/* paper buttons: same highlighter + underline as the hero notes */
+.pbtn>span,.vic button>span,.key .big{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;background:linear-gradient(var(--hl,rgba(247,205,85,.8)),var(--hl,rgba(247,205,85,.8))) no-repeat 0 88%/0% 46%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .35s ease}
+.pbtn:hover>span,.pbtn:focus-visible>span,.vic button:hover>span,.vic button:focus-visible>span,.key:hover .big,.key:focus-visible .big{background-size:100% 46%}
+.pbtn::after,.key::after{content:"";position:absolute;right:0;bottom:0;width:12px;height:12px;background:linear-gradient(315deg,var(--c1,#FFE07C) 0 50%,#E6E2D6 50%);transition:width .3s,height .3s}
+.key::after{width:16px;height:16px}
+.pbtn:hover::after,.key:hover::after{width:18px;height:18px}
+.key:hover::after{width:22px;height:22px}
+.pbtn:focus-visible,.key:focus-visible,.vic button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.pbtn,.key,.vic button,.pbtn>span,.key .big,.vic button>span{transition:none}}
