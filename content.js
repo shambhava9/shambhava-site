@@ -14,6 +14,14 @@
 
 const SITE = {
 
+  /* ---------- Coming-soon mode ----------
+     true:  visitors only see the front page (greeting, puzzle, name trivia)
+            plus the note below. You still see everything at
+            shambhava.net/#preview while you work.
+     false: the full site is live. */
+  comingSoon: true,
+  comingSoonNote: { label: 'Coming soon', title: 'The rest is on its way', small: 'Research, CV, photos and a journal. Meanwhile, fix the puzzle.' },
+
   /* ---------- Hide sections ----------
      Anything listed here disappears from the page and the menu.
      Choose from: 'work', 'research', 'cv', 'life', 'photos', 'chess', 'design', 'journal', 'contact'
