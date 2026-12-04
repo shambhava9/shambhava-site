@@ -33,6 +33,7 @@ $('vicT').textContent=(SITE.name.full||'').split(' ')[0];
 const link=(l,cls)=>`<a class="${cls}" href="${esc(l.url)}"><span>${esc(l.label)}</span></a>`;
 $('workLinks').innerHTML=(SITE.work.links||[]).map(l=>link(l,'pbtn')).join('');
 $('cvBtn').href=SITE.cv.file||'files/cv.pdf';
+{const m=(SITE.design||{}).more,d=$('designMore');if(m&&m.url){d.querySelector('a').href=m.url}else d.remove()}
 $('pubs').innerHTML=(SITE.research.publications||[]).map(p=>`<div class="pub"><p class="t">${esc(p.title)}</p><p>${esc(p.authors).replace(esc(SITE.name.full),'<strong>$&</strong>')}</p><p>${esc(p.venue)}</p>${(p.links||[]).length?`<div class="pbtns" style="margin-top:16px">${p.links.map(l=>link(l,'pbtn')).join('')}</div>`:''}</div>`).join('');
 $('interests').innerHTML=(SITE.research.interests||[]).map(x=>`<div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>`).join('');
 const li=a=>(a||[]).map(([w,b,d])=>`<li><span class="when">${esc(w)}</span><div><b>${esc(b)}</b>${d?`<span class="d">${esc(d)}</span>`:''}</div></li>`).join('');
@@ -231,7 +232,7 @@ const P=[...WORD].map((ch,i)=>{
 });
 P.forEach(p=>{const el=document.createElement('div');el.className='pz';el.innerHTML=`<div class="pi"><svg><path class="sh"/><path class="fg"/></svg><span>${p.ch}</span></div>`;play.appendChild(el);p.el=el;p.inner=el.firstChild});
 let hold=null,solved=false,celebrated=false,geo={w:0,h:0,m:0},engine=null,grabP=null,lastAct=performance.now(),tips=0,tipT=0,heroVis=true,raf=0,tweens=[],chk=0;
-const POP=64,KN=[[.05,.41,.03,.33,.11,.33],[.19,.33,.20,.43,.20,.50],[.20,.57,.19,.67,.11,.67],[.03,.67,.05,.59,0,.59]];
+let POP=64;const KN=[[.05,.41,.03,.33,.11,.33],[.19,.33,.20,.43,.20,.50],[.20,.57,.19,.67,.11,.67],[.03,.67,.05,.59,0,.59]];
 const f1=v=>v.toFixed(1);
 function piecePath(w,h,L,Rt){
   let d=`M0,0L${f1(w)},0`;
@@ -246,8 +247,8 @@ const cls=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c
 P.forEach(p=>p.inner.addEventListener('animationend',()=>p.inner.classList.remove('pop','click','jig')));
 function build(){
   const W=hero.clientWidth,H=hero.clientHeight;
-  const all=P.map((_,i)=>i),half=Math.floor(P.length/2),rows=W<640&&P.length>5?[all.slice(0,half),all.slice(half)]:[all],maxN=Math.max(...rows.map(r=>r.length));
-  const h=Math.min(W*(rows.length>1?.9:.76)/(maxN*1.12+.42),H*(rows.length>1?.11:.15),112),w=h*1.12,m=h*.21,floor=H-58;geo={w,h,m};
+  const all=P.map((_,i)=>i),half=Math.floor(P.length/2),rows=[all],maxN=Math.max(...rows.map(r=>r.length));
+  const h=Math.min(W*(W<640?.94:.76)/(maxN*1.12+.42),H*.15,112),w=h*1.12,m=h*.21,floor=H-58;geo={w,h,m};POP=Math.min(64,Math.max(34,h*1.1));
   rows.forEach((row,ri)=>{
     const fb=rows.length-1-ri,y=floor-h/2-fb*(h+16),x0=(W-row.length*w)/2;
     row.forEach((i,k)=>{
@@ -365,7 +366,7 @@ P.forEach(p=>{
       else pop(p,q);
     }else if(p.state==='free'){
       if(p.con)p.con.pointA=q;else{p.x=q.x-grabP.ox;p.y=q.y-grabP.oy}
-      p.gh.classList.toggle('near',Math.hypot(p.x-p.home.x,p.y-p.home.y)<geo.h*.55);
+      p.gh.classList.toggle('near',Math.hypot(p.x-p.home.x,p.y-p.home.y)<Math.max(geo.h*.55,22));
     }
   });
   const up=()=>{
@@ -374,7 +375,7 @@ P.forEach(p=>{
     if(p.state==='pulling'){p.state='snapping';tweenTo(p,420,0,false,()=>{p.state='seated';p.x=p.home.x;p.y=p.home.y;p.a=0})}
     else if(p.state==='free'){
       detach(p);
-      if(Math.hypot(p.x-p.home.x,p.y-p.home.y)<geo.h*.55)snap(p,0,false,true);
+      if(Math.hypot(p.x-p.home.x,p.y-p.home.y)<Math.max(geo.h*.55,22))snap(p,0,false,true);
       else{p.gh.classList.remove('near');if(p.body){const c=v=>Math.max(-34,Math.min(34,v));M.Body.setVelocity(p.body,{x:c(grabP.vx),y:c(grabP.vy)})}}
     }
     grabP=null;

@@ -8,7 +8,7 @@
    COLOUR professional: white paper, riso blue, ink; personal: riso yellow, pink, orange, purple, mint; ink #1B1B3A
    TYPE professional: Young Serif titles + Zen Kaku Gothic New; personal: Dela Gothic One + M PLUS Rounded 1c; signature: a hand-drawn single-line path
    LAYOUT full-screen scenes, 1180px content, two columns on laptop, one on phone */
-:root{--ink:#1B1B3A;--yellow:#FEE186;--sun:#F7D26F;--blue:#C4DCF7;--blue2:#B2CDEE;--pink:#FABAD8;--orange:#F9BB96;--purple:#806BAF;--purple2:#68579D;--aqua:#9DE0EA;--mint:#AFEAE5;--white:#FFFFFF;--g:max(5vw,16px);color-scheme:light}
+:root{--ink:#1B1B3A;--yellow:#FFE77D;--sun:#FCD76A;--blue:#C4DCF7;--blue2:#B2CDEE;--pink:#FABAD8;--orange:#F9BB96;--purple:#806BAF;--purple2:#68579D;--aqua:#9DE0EA;--mint:#AFEAE5;--white:#FFFFFF;--g:max(5vw,16px);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--yellow);color:var(--ink);font:17px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -157,8 +157,8 @@ button{font:inherit;color:inherit}
 .vic .ipa{margin:12px auto 0;font:500 19px/1.4 "Zen Kaku Gothic New","Noto Sans","Segoe UI",system-ui,sans-serif}
 .vic .ipa span{display:block;font-size:16px;font-weight:700;opacity:.8}
 .vic .mean{margin:12px auto 18px;font-size:17px;font-weight:700}
-.vic button{position:relative;background:#fff;color:var(--ink);border:0;padding:11px 24px 12px;font:400 16px/1 "Dela Gothic One","Arial Black",sans-serif;cursor:pointer;box-shadow:0 1px 1px rgba(27,27,58,.14),0 10px 12px -9px rgba(27,27,58,.55);transform:rotate(-1deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
-.vic button:hover,.vic button:focus-visible{transform:rotate(0) translateY(-3px);box-shadow:0 2px 2px rgba(27,27,58,.12),0 18px 18px -10px rgba(27,27,58,.5)}
+.vic button{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:11px 22px 12px;font:400 16px/1 "Dela Gothic One","Arial Black",sans-serif;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.vic button:hover,.vic button:focus-visible{transform:scale(1.07) rotate(-2deg)}
 .hint{position:absolute;left:var(--g);right:var(--g);bottom:14px;z-index:2;display:flex;justify-content:flex-end;align-items:center;gap:12px;font-size:15px;font-weight:700;margin:0}
 .hint button.on{opacity:1;pointer-events:auto}
 .hint button{opacity:0;pointer-events:none;transition:opacity .3s;background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;font-weight:700}
@@ -349,12 +349,16 @@ button{font:inherit;color:inherit}
 @media (max-width:600px){
 .hero .intro{padding-top:88px}
 .go{gap:12px;margin-top:20px;flex-wrap:nowrap}
-.paper,.paper.sn{flex:1 1 0;width:auto;min-height:0;padding:12px 14px 13px;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);transform:none!important;filter:none!important;touch-action:auto;cursor:pointer}
-.paper:active{box-shadow:1px 1px 0 var(--ink);translate:3px 3px}
-.paper::after,.paper .tape{display:none}
-.p-per .sheet{background:none;clip-path:none;padding:0}
+.paper,.paper.sn{flex:1 1 0;width:auto;min-height:0;padding:18px 12px 12px;touch-action:auto;cursor:pointer}
+.go .paper{transform:rotate(-1.5deg)}
+.go .paper+.paper{transform:rotate(1.8deg)}
+.go .paper:active{transform:rotate(0) translateY(1px)}
+.p-per{padding:0}
+.p-per .sheet{padding:20px 10px 10px 30px}
 .paper .lab{margin-bottom:4px}
-.paper small{display:none}
+.paper small{font-size:13px}
+.paper.p-per small{font-size:16px}
+.notes .paper.sn{flex:0 0 auto;width:min(230px,70%)}
 .tfb,.tfi,.tfreset{display:none}
 .tf{margin-bottom:28px}
 .dlg{padding:28px 20px 52px}
@@ -406,19 +410,21 @@ button{font:inherit;color:inherit}
 @media (max-width:600px){.nhint{display:none}}
 
 /* paper buttons: same highlighter + underline as the hero notes */
-.pbtn>span,.vic button>span,.key .big{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;background:linear-gradient(var(--hl,rgba(247,205,85,.8)),var(--hl,rgba(247,205,85,.8))) no-repeat 0 88%/0% 46%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .35s ease}
-.pbtn:hover>span,.pbtn:focus-visible>span,.vic button:hover>span,.vic button:focus-visible>span,.key:hover .big,.key:focus-visible .big{background-size:100% 46%}
+.pbtn>span,.key .big{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;background:linear-gradient(var(--hl,rgba(247,205,85,.8)),var(--hl,rgba(247,205,85,.8))) no-repeat 0 88%/0% 46%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .35s ease}
+.pbtn:hover>span,.pbtn:focus-visible>span,.key:hover .big,.key:focus-visible .big{background-size:100% 46%}
 .pbtn::after,.key::after{content:"";position:absolute;right:0;bottom:0;width:12px;height:12px;background:linear-gradient(315deg,var(--c1,#FFE07C) 0 50%,#E6E2D6 50%);transition:width .3s,height .3s}
 .key::after{width:16px;height:16px}
 .pbtn:hover::after,.key:hover::after{width:18px;height:18px}
 .key:hover::after{width:22px;height:22px}
-.pbtn:focus-visible,.key:focus-visible,.vic button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){.pbtn,.key,.vic button,.pbtn>span,.key .big,.vic button>span{transition:none}}
+.pbtn:focus-visible,.key:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.pbtn,.key,.pbtn>span,.key .big{transition:none}}
 
 /* contact rows as notes: work = plain white note, personal = lined notebook paper, like the hero pair */
 .key::before{content:"";position:absolute;top:-11px;left:var(--tx,26px);width:64px;height:22px;background:rgba(255,255,255,.62);box-shadow:0 0 0 1px rgba(27,27,58,.06);transform:rotate(var(--tr,-4deg))}
 .key:nth-child(2n){--tx:calc(100% - 96px);--tr:5deg}
 .key:nth-child(3n){--tx:45%;--tr:-2deg}
-#contactWork .key .big{font:400 clamp(21px,2vw,26px)/1.15 "Young Serif",Georgia,serif}
+.key .big{font:400 clamp(21px,2vw,26px)/1.15 "Young Serif",Georgia,serif}
 #contactPersonal .key{--hl:rgba(245,158,201,.5);padding-left:42px;background:linear-gradient(90deg,transparent 26px,#F29BA6 26px 27.5px,transparent 27.5px),repeating-linear-gradient(#fff 0 25px,#C5DCF0 25px 26px) 0 6px,#fff}
-#contactPersonal .key .big{font:800 clamp(21px,1.9vw,25px)/1.15 "M PLUS Rounded 1c",system-ui,sans-serif}
+
+/* design + journal: note sits under the intro, left column */
+.leftcol .notes{padding-top:clamp(28px,4vw,44px)}

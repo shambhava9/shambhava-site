@@ -156,6 +156,8 @@ const SITE = {
       { image: '', caption: 'Tokyo Orienteering' },
       { image: '', caption: 'Next poster' },
     ],
+    // The note under the text. Leave url empty ('') to hide it.
+    more: { label: 'More posters', title: 'See them on Instagram', url: 'https://www.instagram.com/shambhava' },
   },
 
   /* ---------- Journal (the posts themselves live in posts.js) ---------- */
