@@ -14,10 +14,18 @@ if(typeof SITE==='undefined'){
   return;
 }
 if(typeof POSTS==='undefined')document.body.insertAdjacentHTML('beforeend','<div class="cfgerr">posts.js has a typo, so the journal is empty for now. It’s usually a missing comma, quote or backtick near the last post you edited.</div>');
-/* hidden sections (content.js: hidden) */
-const HIDE=(SITE.hidden||[]).map(x=>String(x).toLowerCase().trim()).map(x=>x==='contact'?'hello':x);
-HIDE.forEach(id=>{document.getElementById(id)?.setAttribute('hidden','');document.querySelectorAll(`.nav a[href="#${id}"],a.paper[href="#${id}"]`).forEach(a=>a.remove())});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* coming-soon mode and hidden sections (content.js: comingSoon, hidden) */
+let PREVIEW=location.hash==='#preview';
+try{if(PREVIEW)sessionStorage.setItem('preview','1');PREVIEW=PREVIEW||sessionStorage.getItem('preview')==='1'}catch(_){}
+const SOON=!!SITE.comingSoon&&!PREVIEW;
+const HIDE=SOON?['work','research','cv','life','photos','chess','design','journal','hello']:(SITE.hidden||[]).map(x=>String(x).toLowerCase().trim()).map(x=>x==='contact'?'hello':x);
+HIDE.forEach(id=>{document.getElementById(id)?.setAttribute('hidden','');document.querySelectorAll(`.nav a[href="#${id}"],a.paper[href="#${id}"]`).forEach(a=>a.remove())});
+if(SOON){
+  const n=SITE.comingSoonNote||{},go=document.querySelector('.hero .go');
+  if(go)go.innerHTML=`<div class="paper p-pro soon"><span class="tape"></span><span class="lab">${esc(n.label||'Coming soon')}</span><b>${esc(n.title||'')}</b><small>${esc(n.small||'')}</small></div>`;
+}
+if(SITE.comingSoon&&PREVIEW)document.body.insertAdjacentHTML('beforeend','<div class="pvbadge">Preview mode: visitors only see the front page</div>');
 const get=path=>path.split('.').reduce((o,k)=>o==null?o:o[k],SITE);
 document.querySelectorAll('[data-c]').forEach(el=>{const v=get(el.dataset.c);if(v!=null)el.textContent=v});
 document.querySelectorAll('[data-img]').forEach(el=>{const v=get(el.dataset.img);if(v)el.dataset.src=v});

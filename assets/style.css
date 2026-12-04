@@ -393,3 +393,5 @@ button{font:inherit;color:inherit}
 
 @media (max-width:600px){.pwrap{margin:36px 12px 80px}.rfoot{margin-top:-60px}}
 .scene[hidden]{display:none!important}
+.paper.soon{width:clamp(190px,17vw,230px);cursor:grab}
+.pvbadge{position:fixed;left:12px;bottom:12px;z-index:60;background:var(--ink);color:#fff;font:700 13px/1 system-ui,sans-serif;padding:9px 12px;border-radius:999px;pointer-events:none}
