@@ -544,38 +544,66 @@ let tick=false;
 addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;parallax();go(pick())})},{passive:true});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{makeBgs();const L=BG.lastElementChild;if(L&&cur>=0)L.style.background=bgFor(cur);},200)});
 
-/* ---------- design portfolio viewer ---------- */
+/* ---------- design portfolio viewer: a draggable loop ---------- */
 {
-const D=SITE.design||{},items=(D.gallery&&D.gallery.length?D.gallery:D.posters||[]).filter(Boolean),fo=$('folio'),sl=$('folioSlide'),opener=$('folioOpen');
+const D=SITE.design||{},items=(D.gallery&&D.gallery.length?D.gallery:D.posters||[]).filter(Boolean),fo=$('folio'),tr=$('folioTrack'),amb=$('folioAmb'),opener=$('folioOpen');
 if(!D.more||!items.length||!opener){$('designMore')?.remove()}
 else{
-  const tints=[['var(--yellow)','var(--pink)'],['var(--aqua)','var(--orange)'],['var(--pink)','var(--mint)'],['var(--orange)','var(--blue)']];
-  let at=0,back=null;
-  const show=(i,dir)=>{
-    at=(i+items.length)%items.length;const it=items[at];
-    const art=(k,alt)=>{k=(k+items.length)%items.length;const q=items[k],c=tints[k%tints.length];return q.image?`<img src="${esc(q.image)}" alt="${alt?esc(q.caption||''):''}">`:`<div class="ph" style="--c1:${c[0]};--c2:${c[1]}"></div>`};
-    sl.innerHTML=art(at,1);
-    const many=items.length>1;$('folioPeekL').innerHTML=many?art(at-1):'';$('folioPeekR').innerHTML=many?art(at+1):'';
-    $('folioCap').textContent=it.caption||'';$('folioCount').textContent=`${at+1} / ${items.length}`;
-    if(dir&&!R){sl.classList.remove('in-l','in-r');void sl.offsetWidth;sl.classList.add(dir>0?'in-r':'in-l')}
+  const N=items.length,tints=[['var(--yellow)','var(--pink)'],['var(--aqua)','var(--orange)'],['var(--pink)','var(--mint)'],['var(--orange)','var(--blue)']];
+  const art=(i,alt)=>{const q=items[i],c=tints[i%tints.length];return q.image?`<img src="${esc(q.image)}" alt="${alt?esc(q.caption||''):''}" draggable="false">`:`<div class="ph" style="--c1:${c[0]};--c2:${c[1]}"></div>`};
+  // repeat the list so the ring always has enough cards to loop smoothly
+  const V=[];while(V.length<Math.max(7,N))for(let i=0;i<N;i++)V.push(i);
+  const M=V.length;
+  tr.innerHTML=V.map((i,k)=>`<div class="fcard" data-k="${k}"${k<N?'':' aria-hidden="true"'}>${art(i,k<N)}</div>`).join('');
+  const cards=[...tr.children];
+  const mod=(a,b)=>((a%b)+b)%b,wrap=d=>mod(d+M/2,M)-M/2;
+  let pos=0,target=0,sp=300,raf=0,shown=-1,back=null,drag=null,wheelT=0;
+  const measure=()=>{const r=tr.getBoundingClientRect(),narrow=r.width<640;
+    const h=Math.min(r.height*.84,(narrow?r.width*.66:r.width*.34)*1.414),w=h/1.414;
+    tr.style.setProperty('--cw',w.toFixed(1)+'px');tr.style.setProperty('--ch',h.toFixed(1)+'px');sp=w*(narrow?.92:1.02)};
+  const paint=()=>{
+    cards.forEach((c,k)=>{
+      const d=wrap(k-pos),a=Math.abs(d),ac=Math.min(a,3),sg=Math.sign(d);
+      const x=sg*sp*(ac-ac*ac*.12)+(a>3?sg*(a-3)*sp*.3:0),y=ac*ac*18,s=1-ac*.24,ry=-sg*Math.min(a,1)*12;
+      const op=a<2.4?1:Math.max(0,1-(a-2.4)*1.6);
+      c.style.transform=`translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotateY(${ry.toFixed(2)}deg) scale(${s.toFixed(3)})`;
+      c.style.filter=a<.015?'none':`blur(${(ac*ac*.9+ac*2.2).toFixed(2)}px) brightness(${(1-Math.min(a,2.2)*.17).toFixed(3)}) saturate(${(1-Math.min(a,2)*.15).toFixed(3)})`;
+      c.style.opacity=op.toFixed(3);c.style.zIndex=String(1000-Math.round(a*100));c.style.visibility=op<.01?'hidden':'';
+    });
+    const cur=V[mod(Math.round(pos),M)];
+    if(cur!==shown){shown=cur;$('folioCap').textContent=items[cur].caption||'';$('folioCount').textContent=`${cur+1} / ${N}`;amb.innerHTML=art(cur)}
   };
-  const open=i=>{back=document.activeElement;show(i||0);fo.hidden=false;root.style.overflow='hidden';requestAnimationFrame(()=>fo.classList.add('on'));$('folioX').focus()};
-  const close=()=>{if(fo.hidden)return;fo.classList.remove('on');root.style.overflow='';setTimeout(()=>{fo.hidden=true},R?0:200);back?.focus?.()};
+  const tick=()=>{raf=0;if(!drag){const dlt=target-pos;pos+=R?dlt:dlt*.14;if(Math.abs(dlt)<.0008)pos=target}
+    paint();if(drag||pos!==target)raf=requestAnimationFrame(tick)};
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+  const go=n=>{target=Math.round(target)+n;kick()};
+  const open=i=>{back=document.activeElement;fo.hidden=false;root.style.overflow='hidden';measure();
+    pos=i-(R?0:.7);target=i;shown=-1;paint();requestAnimationFrame(()=>{fo.classList.add('on');kick()});$('folioX').focus()};
+  const close=()=>{if(fo.hidden)return;fo.classList.remove('on');root.style.overflow='';setTimeout(()=>{fo.hidden=true},R?0:250);back?.focus?.()};
   opener.addEventListener('click',e=>{if(e.defaultPrevented)return;e.preventDefault();open(0)});
-  document.querySelectorAll('#design .posters .ph').forEach((ph,i)=>{ph.style.cursor='zoom-in';ph.addEventListener('click',()=>open(i))});
+  document.querySelectorAll('#design .posters .ph').forEach((ph,i)=>{if(i>=N)return;ph.style.cursor='zoom-in';ph.addEventListener('click',()=>open(i))});
   $('folioX').addEventListener('click',close);
-  $('folioPrev').addEventListener('click',()=>show(at-1,-1));
-  $('folioPeekL').addEventListener('click',()=>show(at-1,-1));
-  $('folioPeekR').addEventListener('click',()=>show(at+1,1));
-  $('folioNext').addEventListener('click',()=>show(at+1,1));
-  fo.addEventListener('click',e=>{if(e.target===fo||e.target.id==='folioStage'||e.target.id==='folioRow')close()});
+  $('folioPrev').addEventListener('click',()=>go(-1));
+  $('folioNext').addEventListener('click',()=>go(1));
+  fo.addEventListener('click',e=>{if(e.target===fo)close()});
+  // drag: the loop follows the pointer, then coasts and settles on the nearest poster
+  tr.addEventListener('pointerdown',e=>{if(e.button)return;tr.setPointerCapture(e.pointerId);drag={x:e.clientX,p:pos,t:performance.now(),lx:e.clientX,v:0,moved:false};tr.classList.add('drag');kick()});
+  tr.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now(),dx=e.clientX-drag.x;
+    if(Math.abs(dx)>5)drag.moved=true;pos=drag.p-dx/sp;target=pos;
+    const dt=Math.max(1,now-drag.t);drag.v=drag.v*.6+(-(e.clientX-drag.lx)/sp/dt)*.4;drag.lx=e.clientX;drag.t=now});
+  const release=e=>{if(!drag)return;const d=drag;drag=null;tr.classList.remove('drag');
+    if(!d.moved){const c=e.target.closest?.('.fcard');if(c){const off=wrap(+c.dataset.k-pos);if(Math.abs(off)>.5)target=Math.round(pos+off)}else close();kick();return}
+    target=Math.round(pos+Math.max(-3,Math.min(3,d.v*260)));kick()};
+  tr.addEventListener('pointerup',release);tr.addEventListener('pointercancel',release);
+  // trackpad / mouse wheel scrolls the loop continuously, then settles
+  tr.addEventListener('wheel',e=>{e.preventDefault();const dl=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+    pos+=Math.max(-.5,Math.min(.5,dl/sp*.8));target=pos;kick();clearTimeout(wheelT);wheelT=setTimeout(()=>{target=Math.round(pos);kick()},140)},{passive:false});
   addEventListener('keydown',e=>{if(fo.hidden)return;
-    if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(at+1,1);else if(e.key==='ArrowLeft')show(at-1,-1);
+    if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
     else if(e.key==='Tab'){const f=[$('folioX'),$('folioPrev'),$('folioNext')];const k=f.indexOf(document.activeElement);if(e.shiftKey?k<=0:k===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}});
-  let sx=null;
-  sl.addEventListener('pointerdown',e=>{sx=e.clientX});
-  sl.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)show(at+(dx<0?1:-1),dx<0?1:-1)});
+  addEventListener('resize',()=>{if(!fo.hidden){measure();paint()}});
 }
 }
+
 makeBgs();parallax();go(pick(),true);route();
 })();

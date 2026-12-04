@@ -209,10 +209,14 @@
 
 <!-- Your content first, then the physics library, then the site's code. Keep this order. -->
 <div class="folio" id="folio" role="dialog" aria-modal="true" aria-label="Design portfolio" hidden>
+  <div class="famb" id="folioAmb" aria-hidden="true"></div>
   <button type="button" class="fx" id="folioX" aria-label="Close portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  <button type="button" class="fa" id="folioPrev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
-  <figure class="fstage" id="folioStage"><div class="frow" id="folioRow"><button type="button" class="fpeek" id="folioPeekL" tabindex="-1" aria-hidden="true"></button><div class="fslide" id="folioSlide"></div><button type="button" class="fpeek" id="folioPeekR" tabindex="-1" aria-hidden="true"></button></div><figcaption><span id="folioCap"></span><span class="fcount" id="folioCount"></span></figcaption></figure>
-  <button type="button" class="fa" id="folioNext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+  <div class="ftrack" id="folioTrack"></div>
+  <div class="fbar">
+    <button type="button" class="fa" id="folioPrev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <p class="fcap" aria-live="polite"><span id="folioCap"></span><span class="fcount" id="folioCount"></span></p>
+    <button type="button" class="fa" id="folioNext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+  </div>
 </div>
 <script src="content.js"></script>
 <script src="posts.js"></script>
