@@ -157,8 +157,8 @@ button{font:inherit;color:inherit}
 .vic .ipa{margin:12px auto 0;font:500 19px/1.4 "Zen Kaku Gothic New","Noto Sans","Segoe UI",system-ui,sans-serif}
 .vic .ipa span{display:block;font-size:16px;font-weight:700;opacity:.8}
 .vic .mean{margin:12px auto 18px;font-size:17px;font-weight:700}
-.vic button{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:11px 22px 12px;font:400 16px/1 "Dela Gothic One","Arial Black",sans-serif;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
-.vic button:hover,.vic button:focus-visible{transform:scale(1.07) rotate(-2deg)}
+.vic button{background:linear-gradient(var(--yellow),var(--yellow)) no-repeat 0 0/0% 100%,var(--ink);color:#fff;border:0;border-radius:12px;padding:11px 22px 12px;font:400 16px/1 "Dela Gothic One","Arial Black",sans-serif;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.8,.5,1),background-size .35s ease,color .25s}
+.vic button:hover,.vic button:focus-visible{transform:scale(1.07) rotate(-2deg);background-size:100% 100%;color:var(--ink);box-shadow:0 0 0 2.5px var(--ink)}
 .hint{position:absolute;left:var(--g);right:var(--g);bottom:14px;z-index:2;display:flex;justify-content:flex-end;align-items:center;gap:12px;font-size:15px;font-weight:700;margin:0}
 .hint button.on{opacity:1;pointer-events:auto}
 .hint button{opacity:0;pointer-events:none;transition:opacity .3s;background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;font-weight:700}
@@ -242,7 +242,7 @@ button{font:inherit;color:inherit}
 .posts time{font-size:15px;font-weight:800;white-space:nowrap;padding-top:3px}
 .posts b{display:block;font:400 clamp(20px,2vw,25px)/1.3 "Dela Gothic One","Arial Black",sans-serif;margin-bottom:4px}
 .posts p{margin:0;font-size:16px}
-.sn-j b{font:700 30px/1 "Caveat","Comic Sans MS",cursive}
+.sn-j b{font:700 clamp(23px,1.9vw,27px)/1.05 "Caveat","Comic Sans MS",cursive}
 .sn-j::after{background:linear-gradient(315deg,#7FD3D8 0 50%,#E6E2D6 50%)}
 /* blog reader */
 .reader{position:fixed;inset:0;z-index:50;color:var(--ink);overflow-y:auto;overflow-x:hidden;font-family:"Zen Kaku Gothic New",system-ui,sans-serif;opacity:0;transition:opacity .3s}
@@ -423,8 +423,40 @@ button{font:inherit;color:inherit}
 .key::before{content:"";position:absolute;top:-11px;left:var(--tx,26px);width:64px;height:22px;background:rgba(255,255,255,.62);box-shadow:0 0 0 1px rgba(27,27,58,.06);transform:rotate(var(--tr,-4deg))}
 .key:nth-child(2n){--tx:calc(100% - 96px);--tr:5deg}
 .key:nth-child(3n){--tx:45%;--tr:-2deg}
-.key .big{font:400 clamp(21px,2vw,26px)/1.15 "Young Serif",Georgia,serif}
+.key .big{font:400 clamp(17px,1.4vw,19px)/1.2 "Young Serif",Georgia,serif}
+#contactPersonal .key .big{font:700 clamp(23px,1.9vw,27px)/1 "Caveat","Comic Sans MS",cursive}
 #contactPersonal .key{--hl:rgba(245,158,201,.5);padding-left:42px;background:linear-gradient(90deg,transparent 26px,#F29BA6 26px 27.5px,transparent 27.5px),repeating-linear-gradient(#fff 0 25px,#C5DCF0 25px 26px) 0 6px,#fff}
 
 /* design + journal: note sits under the intro, left column */
 .leftcol .notes{padding-top:clamp(28px,4vw,44px)}
+
+/* design + journal notes: hero-sized, centred under the intro; journal note is lined like the hero's personal note */
+.leftcol .notes{justify-content:center}
+.leftcol .paper.sn{width:clamp(188px,15vw,214px);min-height:148px;padding:26px 18px 20px}
+.leftcol .sn-w b{font:400 clamp(17px,1.45vw,20px)/1.15 "Young Serif",Georgia,serif}
+.leftcol .sn-j{padding-left:36px;background:linear-gradient(90deg,transparent 24px,#F29BA6 24px 25.5px,transparent 25.5px),repeating-linear-gradient(#fff 0 25px,#C5DCF0 25px 26px) 0 9px,#fff}
+@media (max-width:600px){.leftcol .notes .paper.sn{width:min(214px,64%);min-height:132px}}
+
+/* portfolio viewer */
+.folio{position:fixed;inset:0;z-index:70;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(6px,2vw,28px);padding:clamp(60px,8vh,84px) clamp(8px,3vw,40px) clamp(28px,5vh,52px);background:rgba(27,27,58,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .2s ease}
+.folio.on{opacity:1}
+.folio[hidden]{display:none}
+.fstage{margin:0;height:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.fslide{display:flex;justify-content:center;align-items:center;min-height:0;max-width:100%;flex:0 1 auto;touch-action:pan-y;user-select:none}
+.fslide img,.fslide .ph{display:block;max-width:100%;max-height:calc(100vh - 210px);border:8px solid #fff;border-radius:4px;box-shadow:0 24px 40px -18px rgba(0,0,0,.55)}
+.fslide img{width:auto;height:auto;object-fit:contain;-webkit-user-drag:none}
+.fslide .ph{height:calc(100vh - 210px);aspect-ratio:1/1.414}
+.fslide.in-r{animation:fin-r .38s cubic-bezier(.2,.9,.3,1)}
+.fslide.in-l{animation:fin-l .38s cubic-bezier(.2,.9,.3,1)}
+@keyframes fin-r{from{opacity:0;transform:translateX(48px) rotate(1.5deg)}}
+@keyframes fin-l{from{opacity:0;transform:translateX(-48px) rotate(-1.5deg)}}
+.fstage figcaption{display:flex;gap:14px;align-items:center;color:#fff;font:700 15px/1.3 "M PLUS Rounded 1c",system-ui,sans-serif}
+.fcount{opacity:.7;font-variant-numeric:tabular-nums}
+.fa,.fx{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 8px 18px -8px rgba(0,0,0,.5);transition:transform .3s cubic-bezier(.3,1.8,.5,1),background .2s}
+.fa svg,.fx svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fa:hover,.fa:focus-visible,.fx:hover,.fx:focus-visible{background:var(--yellow);transform:scale(1.08)}
+.fa:active{transform:scale(.94)}
+.fa:focus-visible,.fx:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.fx{position:absolute;top:clamp(12px,2.5vh,24px);right:clamp(12px,2.5vw,28px);width:46px;height:46px}
+@media (max-width:600px){.folio{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:70px 14px 24px}.fstage{grid-column:1}.fa{position:absolute;bottom:22px;width:48px;height:48px}#folioPrev{left:18px}#folioNext{right:18px}.fslide img,.fslide .ph{max-height:calc(100vh - 230px)}.fslide{width:100%}.fslide .ph{height:auto;width:min(100%,calc((100vh - 230px)/1.414))}.fstage{padding-bottom:62px}}
+@media (prefers-reduced-motion:reduce){.folio,.fa,.fx{transition:none}}

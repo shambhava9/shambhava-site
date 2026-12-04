@@ -163,7 +163,7 @@
     <div class="cols">
       <div class="leftcol">
         <p class="lede r" style="--i:1" data-c="design.text"></p>
-        <div class="notes r" style="--i:2" id="designMore"><a class="paper sn sn-w" href="#"><span class="tape"></span><span class="lab" data-c="design.more.label"></span><b data-c="design.more.title"></b></a></div>
+        <div class="notes r" style="--i:2" id="designMore"><a class="paper sn sn-w" href="#portfolio" id="folioOpen" aria-haspopup="dialog"><span class="tape"></span><span class="lab" data-c="design.more.label"></span><b data-c="design.more.title"></b></a></div>
       </div>
       <div class="posters r" style="--i:2">
         <div class="pw" data-speed=".05" data-rot="-3"><div class="ph toy" style="--c1:var(--yellow);--c2:var(--pink)" data-img="design.posters.0.image"><span class="cap" data-c="design.posters.0.caption"></span></div></div>
@@ -208,6 +208,12 @@
 </div>
 
 <!-- Your content first, then the physics library, then the site's code. Keep this order. -->
+<div class="folio" id="folio" role="dialog" aria-modal="true" aria-label="Design portfolio" hidden>
+  <button type="button" class="fx" id="folioX" aria-label="Close portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button type="button" class="fa" id="folioPrev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <figure class="fstage" id="folioStage"><div class="fslide" id="folioSlide"></div><figcaption><span id="folioCap"></span><span class="fcount" id="folioCount"></span></figcaption></figure>
+  <button type="button" class="fa" id="folioNext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+</div>
 <script src="content.js"></script>
 <script src="posts.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>

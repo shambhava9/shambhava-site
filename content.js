@@ -156,8 +156,17 @@ const SITE = {
       { image: '', caption: 'Tokyo Orienteering' },
       { image: '', caption: 'Next poster' },
     ],
-    // The note under the text. Leave url empty ('') to hide it.
-    more: { label: 'More posters', title: 'See them on Instagram', url: 'https://www.instagram.com/shambhava' },
+    // The note under the text. It opens the portfolio viewer below.
+    more: { label: 'Portfolio', title: 'See more posters' },
+    // Everything shown in the portfolio viewer, in order. It loops round.
+    // Put the files in /images and write e.g. image: 'images/poster-3.jpg'.
+    // Empty image = striped placeholder. Remove the whole list to show just the posters above.
+    gallery: [
+      { image: '', caption: 'Tokyo Orienteering' },
+      { image: '', caption: 'Next poster' },
+      { image: '', caption: 'Poster three' },
+      { image: '', caption: 'Poster four' },
+    ],
   },
 
   /* ---------- Journal (the posts themselves live in posts.js) ---------- */
