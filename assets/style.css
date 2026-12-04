@@ -8,7 +8,7 @@
    COLOUR professional: white paper, riso blue, ink; personal: riso yellow, pink, orange, purple, mint; ink #1B1B3A
    TYPE professional: Young Serif titles + Zen Kaku Gothic New; personal: Dela Gothic One + M PLUS Rounded 1c; signature: a hand-drawn single-line path
    LAYOUT full-screen scenes, 1180px content, two columns on laptop, one on phone */
-:root{--ink:#1B1B3A;--yellow:#FFE77D;--sun:#FCD76A;--blue:#C4DCF7;--blue2:#B2CDEE;--pink:#FABAD8;--orange:#F9BB96;--purple:#806BAF;--purple2:#68579D;--aqua:#9DE0EA;--mint:#AFEAE5;--white:#FFFFFF;--g:max(5vw,16px);color-scheme:light}
+:root{--ink:#1B1B3A;--yellow:#FFEC8B;--sun:#FDE080;--blue:#C4DCF7;--blue2:#B2CDEE;--pink:#FABAD8;--orange:#F9BB96;--purple:#806BAF;--purple2:#68579D;--aqua:#9DE0EA;--mint:#AFEAE5;--white:#FFFFFF;--g:max(5vw,16px);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--yellow);color:var(--ink);font:17px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -97,8 +97,8 @@ button{font:inherit;color:inherit}
 .p-per{background:none;padding:0;box-shadow:none;filter:drop-shadow(0 1px 1px rgba(27,27,58,.2)) drop-shadow(0 10px 7px rgba(27,27,58,.3))}
 .p-per::after{display:none}
 .p-per .tape{z-index:1}
-.hero .paper{cursor:grab}
-.hero .paper.peel{cursor:grabbing;z-index:8;box-shadow:0 2px 2px rgba(27,27,58,.12),0 30px 26px -14px rgba(27,27,58,.5)}
+.hero .paper,.leftcol .paper{cursor:grab}
+.hero .paper.peel,.leftcol .paper.peel{cursor:grabbing;z-index:8;box-shadow:0 2px 2px rgba(27,27,58,.12),0 30px 26px -14px rgba(27,27,58,.5)}
 .hero .p-per.peel{box-shadow:none;filter:drop-shadow(0 2px 2px rgba(27,27,58,.15)) drop-shadow(0 22px 14px rgba(27,27,58,.32))}
 .paper .tape{transform-origin:50% 50%}
 .paper.peel .tape{opacity:.55}
@@ -441,11 +441,18 @@ button{font:inherit;color:inherit}
 .folio{position:fixed;inset:0;z-index:70;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(6px,2vw,28px);padding:clamp(60px,8vh,84px) clamp(8px,3vw,40px) clamp(28px,5vh,52px);background:rgba(27,27,58,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .2s ease}
 .folio.on{opacity:1}
 .folio[hidden]{display:none}
-.fstage{margin:0;height:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
-.fslide{display:flex;justify-content:center;align-items:center;min-height:0;max-width:100%;flex:0 1 auto;touch-action:pan-y;user-select:none}
-.fslide img,.fslide .ph{display:block;max-width:100%;max-height:calc(100vh - 210px);border:8px solid #fff;border-radius:4px;box-shadow:0 24px 40px -18px rgba(0,0,0,.55)}
+.fstage{margin:0;height:100%;min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.frow{display:flex;justify-content:center;align-items:center;gap:clamp(16px,3vw,44px);width:100%;min-height:0}
+.fslide{display:flex;justify-content:center;align-items:center;min-height:0;max-width:100%;flex:0 0 auto;touch-action:pan-y;user-select:none;position:relative;z-index:1}
+.fpeek{flex:0 1 auto;min-width:0;display:flex;justify-content:center;padding:0;border:0;background:none;cursor:pointer;opacity:.82;filter:blur(3px) brightness(.78);transform:scale(.94);transition:opacity .3s,filter .3s,transform .4s cubic-bezier(.2,.9,.3,1)}
+.fpeek:hover{opacity:.95;filter:blur(1.5px) brightness(.9);transform:scale(.97)}
+.fpeek img,.fpeek .ph{display:block;max-height:calc((100vh - 230px)*.72);border:6px solid #fff;border-radius:4px;pointer-events:none}
+.fpeek img{width:auto;max-width:100%;object-fit:contain}
+.fpeek .ph{height:calc((100vh - 230px)*.72);aspect-ratio:1/1.414;max-width:100%}
+.fpeek .ph::before{animation:none}
+.fslide img,.fslide .ph{display:block;max-width:100%;max-height:calc(100vh - 230px);border:8px solid #fff;border-radius:4px;box-shadow:0 24px 40px -18px rgba(0,0,0,.55)}
 .fslide img{width:auto;height:auto;object-fit:contain;-webkit-user-drag:none}
-.fslide .ph{height:calc(100vh - 210px);aspect-ratio:1/1.414}
+.fslide .ph{height:calc(100vh - 230px);aspect-ratio:1/1.414}
 .fslide.in-r{animation:fin-r .38s cubic-bezier(.2,.9,.3,1)}
 .fslide.in-l{animation:fin-l .38s cubic-bezier(.2,.9,.3,1)}
 @keyframes fin-r{from{opacity:0;transform:translateX(48px) rotate(1.5deg)}}
@@ -458,5 +465,5 @@ button{font:inherit;color:inherit}
 .fa:active{transform:scale(.94)}
 .fa:focus-visible,.fx:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .fx{position:absolute;top:clamp(12px,2.5vh,24px);right:clamp(12px,2.5vw,28px);width:46px;height:46px}
-@media (max-width:600px){.folio{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:70px 14px 24px}.fstage{grid-column:1}.fa{position:absolute;bottom:22px;width:48px;height:48px}#folioPrev{left:18px}#folioNext{right:18px}.fslide img,.fslide .ph{max-height:calc(100vh - 230px)}.fslide{width:100%}.fslide .ph{height:auto;width:min(100%,calc((100vh - 230px)/1.414))}.fstage{padding-bottom:62px}}
+@media (max-width:600px){.fpeek{display:none}.folio{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:70px 14px 24px}.fstage{grid-column:1}.fa{position:absolute;bottom:22px;width:48px;height:48px}#folioPrev{left:18px}#folioNext{right:18px}.fslide img,.fslide .ph{max-height:calc(100vh - 230px)}.fslide{width:100%}.fslide .ph{height:auto;width:min(100%,calc((100vh - 230px)/1.414))}.fstage{padding-bottom:62px}}
 @media (prefers-reduced-motion:reduce){.folio,.fa,.fx{transition:none}}

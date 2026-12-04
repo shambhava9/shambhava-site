@@ -420,7 +420,7 @@ function wind(){
   requestAnimationFrame(f);
 }
 const MOB=matchMedia('(max-width:600px)');
-papers.filter(p=>p.hero).forEach(p=>{
+papers.filter(p=>p.hero||p.el.closest('.leftcol')).forEach(p=>{
   const el=p.el;
   el.insertAdjacentHTML('beforeend',`<span class="nhint" aria-hidden="true">${el.classList.contains('soon')?'Drag me around':'Click to open, drag to move'}</span>`);el.setAttribute('draggable','false');
   el.addEventListener('pointerdown',e=>{if(e.button||MOB.matches)return;el.setPointerCapture(e.pointerId);const r=el.getBoundingClientRect();p.down={x:e.clientX,y:e.clientY,dx:p.dx,dy:p.dy,lx:e.clientX,lt:performance.now()};p.gx=e.clientX-(r.left+r.width/2);p.wasDrag=false});
@@ -429,7 +429,7 @@ papers.filter(p=>p.hero).forEach(p=>{
     if(!p.drag&&mvd>6){p.drag=true;p.wasDrag=true;el.classList.add('peel');el.classList.remove('stuck');p.v+=(e.clientX>d.x?-1:1)*1.5}
     if(!p.drag)return;
     const now=performance.now();p.vx=p.vx*.5+(e.clientX-d.lx)/Math.max(8,now-d.lt)*16*.5;d.lx=e.clientX;d.lt=now;
-    const hr=hero.getBoundingClientRect(),base=el.getBoundingClientRect(),bx=base.left-p.dx,by=base.top-p.dy+p.lift*7;
+    const hr=(el.closest('.scene')||hero).getBoundingClientRect(),base=el.getBoundingClientRect(),bx=base.left-p.dx,by=base.top-p.dy+p.lift*7;
     p.dx=Math.max(hr.left+8-bx,Math.min(hr.right-8-base.width-bx,d.dx+e.clientX-d.x));
     p.dy=Math.max(hr.top+60-by,Math.min(hr.bottom-12-base.height-by,d.dy+e.clientY-d.y));
   });
@@ -552,19 +552,23 @@ else{
   const tints=[['var(--yellow)','var(--pink)'],['var(--aqua)','var(--orange)'],['var(--pink)','var(--mint)'],['var(--orange)','var(--blue)']];
   let at=0,back=null;
   const show=(i,dir)=>{
-    at=(i+items.length)%items.length;const it=items[at],t=tints[at%tints.length];
-    sl.innerHTML=it.image?`<img src="${esc(it.image)}" alt="${esc(it.caption||'')}">`:`<div class="ph" style="--c1:${t[0]};--c2:${t[1]}"></div>`;
+    at=(i+items.length)%items.length;const it=items[at];
+    const art=(k,alt)=>{k=(k+items.length)%items.length;const q=items[k],c=tints[k%tints.length];return q.image?`<img src="${esc(q.image)}" alt="${alt?esc(q.caption||''):''}">`:`<div class="ph" style="--c1:${c[0]};--c2:${c[1]}"></div>`};
+    sl.innerHTML=art(at,1);
+    const many=items.length>1;$('folioPeekL').innerHTML=many?art(at-1):'';$('folioPeekR').innerHTML=many?art(at+1):'';
     $('folioCap').textContent=it.caption||'';$('folioCount').textContent=`${at+1} / ${items.length}`;
     if(dir&&!R){sl.classList.remove('in-l','in-r');void sl.offsetWidth;sl.classList.add(dir>0?'in-r':'in-l')}
   };
   const open=i=>{back=document.activeElement;show(i||0);fo.hidden=false;root.style.overflow='hidden';requestAnimationFrame(()=>fo.classList.add('on'));$('folioX').focus()};
   const close=()=>{if(fo.hidden)return;fo.classList.remove('on');root.style.overflow='';setTimeout(()=>{fo.hidden=true},R?0:200);back?.focus?.()};
-  opener.addEventListener('click',e=>{e.preventDefault();open(0)});
+  opener.addEventListener('click',e=>{if(e.defaultPrevented)return;e.preventDefault();open(0)});
   document.querySelectorAll('#design .posters .ph').forEach((ph,i)=>{ph.style.cursor='zoom-in';ph.addEventListener('click',()=>open(i))});
   $('folioX').addEventListener('click',close);
   $('folioPrev').addEventListener('click',()=>show(at-1,-1));
+  $('folioPeekL').addEventListener('click',()=>show(at-1,-1));
+  $('folioPeekR').addEventListener('click',()=>show(at+1,1));
   $('folioNext').addEventListener('click',()=>show(at+1,1));
-  fo.addEventListener('click',e=>{if(e.target===fo||e.target.id==='folioStage')close()});
+  fo.addEventListener('click',e=>{if(e.target===fo||e.target.id==='folioStage'||e.target.id==='folioRow')close()});
   addEventListener('keydown',e=>{if(fo.hidden)return;
     if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(at+1,1);else if(e.key==='ArrowLeft')show(at-1,-1);
     else if(e.key==='Tab'){const f=[$('folioX'),$('folioPrev'),$('folioNext')];const k=f.indexOf(document.activeElement);if(e.shiftKey?k<=0:k===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}});
