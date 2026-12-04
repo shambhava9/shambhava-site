@@ -129,7 +129,7 @@ function dither(c1,c2,deg,seed){
   }
   ctx.putImageData(img,0,0);return cv.toDataURL();
 }
-const GRID='linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/24px 24px';
+const GRID='linear-gradient(rgba(27,27,58,.10) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(27,27,58,.10) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(rgba(27,27,58,.045) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(27,27,58,.045) 1px,transparent 1px) 0 0/24px 24px';
 const bgFor=i=>(S[i].dataset.over==='grid'?GRID+',':'')+`url(${bgs[i]}) 0 0/100% 100%`;
 const makeBgs=()=>{bgs=S.map((sc,k)=>{const st=getComputedStyle(sc);return dither(st.getPropertyValue('--c1'),st.getPropertyValue('--c2'),+sc.dataset.dir||0,9973*(k+1))})};
 
