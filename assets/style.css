@@ -8,7 +8,7 @@
    COLOUR professional: white paper, riso blue, ink; personal: riso yellow, pink, orange, purple, mint; ink #1B1B3A
    TYPE professional: Young Serif titles + Zen Kaku Gothic New; personal: Dela Gothic One + M PLUS Rounded 1c; signature: a hand-drawn single-line path
    LAYOUT full-screen scenes, 1180px content, two columns on laptop, one on phone */
-:root{--ink:#1B1B3A;--yellow:#FFE07C;--sun:#F7CD55;--blue:#C9D8EC;--blue2:#B2C5E1;--pink:#EE6AAB;--orange:#FF6C2F;--purple:#765BA7;--purple2:#5B4794;--aqua:#5EC8E5;--mint:#82D8D5;--white:#FFFFFF;--g:max(5vw,16px);color-scheme:light}
+:root{--ink:#1B1B3A;--yellow:#FFE07C;--sun:#F7CD55;--blue:#C9D8EC;--blue2:#B2C5E1;--pink:#F59EC9;--orange:#FF6C2F;--purple:#765BA7;--purple2:#5B4794;--aqua:#5EC8E5;--mint:#82D8D5;--white:#FFFFFF;--g:max(5vw,16px);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--yellow);color:var(--ink);font:17px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -398,7 +398,7 @@ button{font:inherit;color:inherit}
 /* post-its: underlined title, highlighter on hover, "click or drag" hint */
 .paper:not(.soon) b{display:inline;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;background:linear-gradient(var(--hl,rgba(240,205,90,.75)),var(--hl,rgba(240,205,90,.75))) no-repeat 0 88%/0% 46%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .35s ease}
 .paper:not(.soon):hover b,.paper:not(.soon):focus-visible b{background-size:100% 46%}
-.p-per{--hl:rgba(238,106,171,.3)}
+.p-per{--hl:rgba(245,158,201,.5)}
 .sn-j{--hl:rgba(130,216,213,.85)}
 .nhint{position:absolute;left:50%;top:-34px;z-index:2;transform:translate(-50%,4px);white-space:nowrap;background:var(--ink);color:#fff;font:700 12px/1 "M PLUS Rounded 1c",system-ui,sans-serif;padding:6px 10px 7px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s}
 .paper:hover .nhint{opacity:1;transform:translate(-50%,0)}
@@ -414,3 +414,11 @@ button{font:inherit;color:inherit}
 .key:hover::after{width:22px;height:22px}
 .pbtn:focus-visible,.key:focus-visible,.vic button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.pbtn,.key,.vic button,.pbtn>span,.key .big,.vic button>span{transition:none}}
+
+/* contact rows as notes: work = plain white note, personal = lined notebook paper, like the hero pair */
+.key::before{content:"";position:absolute;top:-11px;left:var(--tx,26px);width:64px;height:22px;background:rgba(255,255,255,.62);box-shadow:0 0 0 1px rgba(27,27,58,.06);transform:rotate(var(--tr,-4deg))}
+.key:nth-child(2n){--tx:calc(100% - 96px);--tr:5deg}
+.key:nth-child(3n){--tx:45%;--tr:-2deg}
+#contactWork .key .big{font:400 clamp(21px,2vw,26px)/1.15 "Young Serif",Georgia,serif}
+#contactPersonal .key{--hl:rgba(245,158,201,.5);padding-left:42px;background:linear-gradient(90deg,transparent 26px,#F29BA6 26px 27.5px,transparent 27.5px),repeating-linear-gradient(#fff 0 25px,#C5DCF0 25px 26px) 0 6px,#fff}
+#contactPersonal .key .big{font:700 clamp(30px,2.7vw,36px)/1 "Caveat","Comic Sans MS",cursive}
