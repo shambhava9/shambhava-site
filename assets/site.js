@@ -402,7 +402,6 @@ function wind(){
     const t=now/1000;
     papers.forEach(p=>{
       if(!p.vis)return;
-      if(MOB.matches){p.el.style.transform='';return}
       const gust=Math.sin(t*.8+p.ph)*1.1+Math.sin(t*2.1+p.ph*2)*.45+Math.sin(t*4.3+p.ph)*.15;
       if(p.drag){
         const target=Math.max(-26,Math.min(26,-p.vx*1.6+p.gx*.05));
@@ -424,8 +423,17 @@ const MOB=matchMedia('(max-width:600px)');
 papers.filter(p=>p.hero||p.el.closest('.leftcol')).forEach(p=>{
   const el=p.el;
   el.insertAdjacentHTML('beforeend',`<span class="nhint" aria-hidden="true">${el.classList.contains('soon')?'Drag me around':'Click to open, drag to move'}</span>`);el.setAttribute('draggable','false');
-  el.addEventListener('pointerdown',e=>{if(e.button||MOB.matches)return;el.setPointerCapture(e.pointerId);const r=el.getBoundingClientRect();p.down={x:e.clientX,y:e.clientY,dx:p.dx,dy:p.dy,lx:e.clientX,lt:performance.now()};p.gx=e.clientX-(r.left+r.width/2);p.wasDrag=false});
-  el.addEventListener('pointermove',e=>{
+  const grab=e=>{el.setPointerCapture?.(e.pointerId);const r=el.getBoundingClientRect();p.down={x:e.clientX,y:e.clientY,dx:p.dx,dy:p.dy,lx:e.clientX,lt:performance.now()};p.gx=e.clientX-(r.left+r.width/2);p.wasDrag=false};
+  el.addEventListener('pointerdown',e=>{if(e.button)return;
+    // touch: hold briefly to pick the note up, so a normal swipe still scrolls and a tap still opens it
+    if(e.pointerType==='touch'){clearTimeout(p.hold);p.h0={x:e.clientX,y:e.clientY};
+      p.hold=setTimeout(()=>{p.hold=0;grab(e);p.down.touch=true;p.drag=true;p.wasDrag=true;el.classList.add('peel');el.classList.remove('stuck');p.v+=2;navigator.vibrate?.(8);wind()},230);return}
+    grab(e)});
+  el.addEventListener('pointermove',e=>{if(p.hold&&Math.hypot(e.clientX-p.h0.x,e.clientY-p.h0.y)>8){clearTimeout(p.hold);p.hold=0}});
+  el.addEventListener('touchmove',e=>{if(!p.down?.touch)return;e.preventDefault();const t=e.touches[0];if(t)moveTo(t)},{passive:false});
+  el.addEventListener('touchend',()=>{if(p.down?.touch)end()});el.addEventListener('touchcancel',()=>{if(p.down?.touch)end()});
+  el.addEventListener('contextmenu',e=>{if(p.drag||p.hold)e.preventDefault()});
+  const moveTo=e=>{
     if(!p.down)return;const d=p.down,mvd=Math.hypot(e.clientX-d.x,e.clientY-d.y);
     if(!p.drag&&mvd>6){p.drag=true;p.wasDrag=true;el.classList.add('peel');el.classList.remove('stuck');p.v+=(e.clientX>d.x?-1:1)*1.5}
     if(!p.drag)return;
@@ -433,9 +441,10 @@ papers.filter(p=>p.hero||p.el.closest('.leftcol')).forEach(p=>{
     const hr=(el.closest('.scene')||hero).getBoundingClientRect(),base=el.getBoundingClientRect(),bx=base.left-p.dx,by=base.top-p.dy+p.lift*7;
     p.dx=Math.max(hr.left+8-bx,Math.min(hr.right-8-base.width-bx,d.dx+e.clientX-d.x));
     p.dy=Math.max(hr.top+60-by,Math.min(hr.bottom-12-base.height-by,d.dy+e.clientY-d.y));
-  });
-  const end=()=>{if(!p.down)return;p.down=null;if(p.drag){p.drag=false;el.classList.remove('peel');cls(el,'stuck');p.sq=1;p.v+=p.vx*-.25}};
-  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  };
+  el.addEventListener('pointermove',e=>{if(!p.down?.touch)moveTo(e)});
+  const end=()=>{clearTimeout(p.hold);p.hold=0;if(!p.down)return;p.down=null;if(p.drag){p.drag=false;el.classList.remove('peel');cls(el,'stuck');p.sq=1;p.v+=p.vx*-.25}};
+  el.addEventListener('pointerup',e=>{if(!p.down?.touch)end()});el.addEventListener('pointercancel',e=>{if(!p.down?.touch)end();else{clearTimeout(p.hold);p.hold=0}});
   el.addEventListener('click',e=>{if(p.wasDrag){e.preventDefault();p.wasDrag=false}},true);
 });
 const pio=new IntersectionObserver(es=>{es.forEach(e=>{const p=papers.find(q=>q.el===e.target);if(p)p.vis=e.isIntersecting});if(papers.some(p=>p.vis))wind()});

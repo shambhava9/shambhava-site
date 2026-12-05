@@ -91,7 +91,7 @@ button{font:inherit;color:inherit}
 .hero .lede{font-size:clamp(18px,1.6vw,21px);line-height:1.65;margin:0;max-width:30em}
 @media (min-width:900px){.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:center}.hiline{grid-column:1/-1}}
 .go{display:flex;gap:clamp(20px,2.6vw,34px);margin-top:30px;flex-wrap:wrap;align-items:flex-start}
-.paper{position:relative;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;width:clamp(148px,12.5vw,172px);padding:20px 15px 15px;text-decoration:none;color:var(--ink);background:#fff;transform-origin:50% 6px;will-change:transform;box-shadow:0 1px 1px rgba(27,27,58,.14),0 14px 16px -12px rgba(27,27,58,.6)}
+.paper{position:relative;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;width:clamp(148px,12.5vw,172px);padding:20px 15px 15px;text-decoration:none;color:var(--ink);background:#fff;transform-origin:50% 6px;will-change:transform;box-shadow:0 1px 1px rgba(27,27,58,.14),0 14px 16px -12px rgba(27,27,58,.6)}
 .paper::after{content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;background:linear-gradient(315deg,var(--c1,#FFE07C) 0 50%,#E6E2D6 50%);transition:width .3s,height .3s}
 .paper:hover::after,.paper:focus-visible::after{width:32px;height:32px}
 .p-per{background:none;padding:0;box-shadow:none;filter:drop-shadow(0 1px 1px rgba(27,27,58,.2)) drop-shadow(0 10px 7px rgba(27,27,58,.3))}
@@ -433,7 +433,7 @@ button{font:inherit;color:inherit}
 
 /* design + journal notes: hero-sized, centred under the intro; journal note is lined like the hero's personal note */
 .leftcol .notes{justify-content:center}
-.leftcol .paper.sn{width:clamp(188px,15vw,214px);min-height:148px;padding:26px 18px 20px}
+.leftcol .paper.sn{width:clamp(206px,17vw,236px);min-height:164px;padding:28px 20px 22px}
 .leftcol .sn-w b{font:400 clamp(17px,1.45vw,20px)/1.15 "Young Serif",Georgia,serif}
 .leftcol .sn-j{padding-left:36px;background:linear-gradient(90deg,transparent 24px,#F29BA6 24px 25.5px,transparent 25.5px),repeating-linear-gradient(#fff 0 25px,#C5DCF0 25px 26px) 0 9px,#fff}
 @media (max-width:600px){.leftcol .notes .paper.sn{width:min(214px,64%);min-height:132px}}
@@ -462,16 +462,3 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){.folio,.fa,.fx,.famb{transition:none}}
 
 @media (pointer:coarse){.tfb i{width:16px;height:16px;margin:-8px 0 0 -8px}.tfb u{width:42px;height:42px;margin:-21px 0 0 -21px}}
-
-/* design + journal: big coloured sticky notes */
-.leftcol .paper.sn{width:clamp(236px,20vw,280px);min-height:0;aspect-ratio:1;padding:36px 22px 22px;background:var(--note);box-shadow:0 1px 1px rgba(27,27,58,.12),0 20px 20px -12px rgba(27,27,58,.5)}
-.leftcol .paper.sn .tape{display:none}
-.leftcol .paper.sn::before{content:"";position:absolute;inset:0 0 auto;height:30px;background:linear-gradient(rgba(27,27,58,.07),rgba(27,27,58,0));pointer-events:none}
-.leftcol .paper.sn::after{width:26px;height:26px;background:linear-gradient(315deg,var(--c1) 0 50%,var(--note-d) 50%)}
-.leftcol .paper.sn:hover::after{width:36px;height:36px}
-.leftcol .paper.sn .lab{font-size:13px;opacity:.65}
-.leftcol .sn-w{--note:#FFE15A;--note-d:#EDC93C;--hl:rgba(245,120,180,.45)}
-.leftcol .sn-w b{font:400 clamp(21px,1.8vw,25px)/1.2 "Young Serif",Georgia,serif}
-.leftcol .sn-j{--note:#FFC4DB;--note-d:#F1A5C4;--hl:rgba(255,231,120,.95);padding-left:22px;background:repeating-linear-gradient(transparent 0 27px,rgba(27,27,58,.09) 27px 28px) 0 34px,var(--note)}
-.leftcol .sn-j b{font:700 clamp(29px,2.4vw,34px)/1.05 "Caveat","Comic Sans MS",cursive}
-@media (max-width:600px){.leftcol .notes .paper.sn{width:min(240px,68%);min-height:0}}
