@@ -86,7 +86,8 @@ document.querySelectorAll('.title').forEach(t=>{
   t.innerHTML=[...txt].map(ch=>ch===' '?' ':`<span aria-hidden="true">${ch}</span>`).join('');
   if(R)return;
   if(t.hasAttribute('data-noj'))return;
-  if(t.hasAttribute('data-loki')){t.addEventListener('pointerenter',()=>loki(t));t.addEventListener('click',()=>loki(t));return}
+  if(t.hasAttribute('data-loki')){t.addEventListener('pointerenter',()=>loki(t));t.addEventListener('click',()=>loki(t));
+    const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();setTimeout(()=>loki(t),450)}},{threshold:.9});io.observe(t);return}
   t.querySelectorAll('span').forEach(s=>{s.addEventListener('pointerenter',()=>{s.classList.remove('j');void s.offsetWidth;s.classList.add('j')});s.addEventListener('animationend',()=>s.classList.remove('j'))});
 });
 
@@ -306,15 +307,15 @@ function seat(p,byUser){
   if(M)M.Composite.add(engine.world,p.sb);cls(p.inner,'click');
   if(P.every(q=>q.state==='seated')){solved=true;if(byUser||!celebrated){celebrated=true;celebrate(byUser)}}
 }
-const vic=$('vic');
+const vic=$('vic'),scrim=$('scrim');document.body.append(scrim,vic);
 function celebrate(byUser){
   P.forEach((q,k)=>setTimeout(()=>{cls(q.inner,'jig');burst(q.home.x,q.home.y-geo.h*.3)},140+k*70));
-  if(byUser)setTimeout(()=>{$('scrim').classList.add('on');vic.hidden=false;cls(vic,'on');const r=vic.getBoundingClientRect(),h=hero.getBoundingClientRect();for(let k=0;k<3;k++)setTimeout(()=>burst(r.left-h.left+r.width*(.2+.3*k),r.top-h.top+10),k*90);$('vicX').focus({preventScroll:true})},140+P.length*70);
+  if(byUser)setTimeout(()=>{$('scrim').classList.add('on');vic.hidden=false;cls(vic,'on');const r=vic.getBoundingClientRect(),h=hero.getBoundingClientRect();if(r.bottom>0&&r.top<h.bottom)for(let k=0;k<3;k++)setTimeout(()=>burst(r.left-h.left+r.width*(.2+.3*k),r.top-h.top+10),k*90);if(matchMedia('(hover:hover)').matches)$('vicX').focus({preventScroll:true})},140+P.length*70);
 }
 const hideVic=()=>{vic.hidden=true;$('scrim').classList.remove('on')};
 $('vicX').addEventListener('click',hideVic);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!vic.hidden)hideVic()});
-hero.addEventListener('pointerdown',e=>{if(!vic.hidden&&!vic.contains(e.target))hideVic()});
+scrim.addEventListener('click',hideVic);
 function tweenTo(p,d,delay,arc,done){
   const fx=p.x,fy=p.y,fa=norm(p.a),t0=performance.now()+delay;
   tweens.push({p,t0,d:R?1:d,step:u=>{const e=arc?easeO(u):back(u);p.x=fx+(p.home.x-fx)*e;p.y=fy+(p.home.y-fy)*e-(arc?Math.sin(Math.PI*u)*geo.h*1.3:0);p.a=fa*(1-e)},done});
@@ -508,13 +509,24 @@ function applyT(){
 }
 const tloc=e=>{const r=tf.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
 const clampS=v=>Math.max(.35,Math.min(2.8,v));
+const tps=new Map();
+const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const two=()=>{const[a,b]=[...tps.values()];return{ang:Math.atan2(b.y-a.y,b.x-a.x),d:Math.hypot(b.x-a.x,b.y-a.y)||1,m:{x:(a.x+b.x)/2,y:(a.y+b.y)/2}}};
 tfb.addEventListener('pointerdown',e=>{
-  e.preventDefault();tfb.setPointerCapture(e.pointerId);tf.classList.remove('ease','tfhint');
+  e.preventDefault();tfb.setPointerCapture(e.pointerId);tf.classList.remove('ease','tfhint');tps.set(e.pointerId,tloc(e));
+  // two fingers: pinch to scale, twist to rotate, move both to drag
+  if(tps.size===2){const g=two();op={mode:'pinch',T0:{...T},d0:g.d,m0:g.m,la:g.ang,acc:0};tf.classList.add('act');return}
+  if(tps.size>2)return;
   const t=e.target,h=t.dataset.h,r=t.dataset.r,[hx,hy]=(h||'0,0').split(',').map(Number);
   op={mode:h?'scale':r!==undefined?'rot':'move',p0:tloc(e),T0:{...T},hx,hy};tf.classList.add('act');
 });
 tfb.addEventListener('pointermove',e=>{
-  if(!op)return;const p=tloc(e),{p0,T0}=op,c={x:W0/2+T0.tx,y:H0/2+T0.ty};let info='';
+  if(tps.has(e.pointerId))tps.set(e.pointerId,tloc(e));
+  if(!op)return;
+  if(op.mode==='pinch'){if(tps.size<2)return;const g=two();op.acc+=wrapA(g.ang-op.la);op.la=g.ang;const k=g.d/op.d0;
+    T.sx=clampS(op.T0.sx*k);T.sy=clampS(op.T0.sy*k);T.r=op.T0.r+op.acc;T.tx=op.T0.tx+g.m.x-op.m0.x;T.ty=op.T0.ty+g.m.y-op.m0.y;
+    applyT();tfi.textContent=`${Math.round(norm(T.r)*180/Math.PI)}°  ${Math.round(T.sx*100)}%`;tfi.style.transform=`translate(${f1(g.m.x+18)}px,${f1(g.m.y-48)}px)`;tfi.classList.add('on');return}
+  const p=tloc(e),{p0,T0}=op,c={x:W0/2+T0.tx,y:H0/2+T0.ty};let info='';
   if(op.mode==='move'){T.tx=T0.tx+p.x-p0.x;T.ty=T0.ty+p.y-p0.y;info=`X ${Math.round(T.tx)}  Y ${Math.round(T.ty)}`}
   else if(op.mode==='scale'){
     const dx=p.x-c.x,dy=p.y-c.y,cs=Math.cos(-T0.r),sn=Math.sin(-T0.r),lx=Math.abs(dx*cs-dy*sn),ly=Math.abs(dx*sn+dy*cs);
@@ -528,13 +540,15 @@ tfb.addEventListener('pointermove',e=>{
   }
   applyT();tfi.textContent=info;tfi.style.transform=`translate(${f1(p.x+18)}px,${f1(p.y+18)}px)`;tfi.classList.add('on');
 });
-const tUp=()=>{op=null;tf.classList.remove('act');tfi.classList.remove('on')};
+const tUp=e=>{tps.delete(e.pointerId);
+  if(op&&op.mode==='pinch'&&tps.size===1){op={mode:'move',p0:[...tps.values()][0],T0:{...T}};return}
+  if(tps.size)return;op=null;tf.classList.remove('act');tfi.classList.remove('on')};
 tfb.addEventListener('pointerup',tUp);tfb.addEventListener('pointercancel',tUp);
 const tReset=()=>{tf.classList.add('ease');T={tx:0,ty:0,sx:1,sy:1,r:0};applyT();setTimeout(()=>tf.classList.remove('ease'),650)};
 tfb.addEventListener('dblclick',tReset);tfr.addEventListener('click',tReset);
 applyT();fontsReady.then(applyT);addEventListener('resize',applyT);
 let tfHinted=false;
-new MutationObserver(()=>{if(!tfHinted&&$('hello').classList.contains('in')){tfHinted=true;setTimeout(()=>{applyT();tf.classList.add('tfhint');tfi.textContent='Drag me, or pull a handle';tfi.style.transform=`translate(0px,${f1(-34)}px)`;tfi.classList.add('on');setTimeout(()=>{tf.classList.remove('tfhint');if(!op)tfi.classList.remove('on')},2600)},700)}}).observe($('hello'),{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{if(!tfHinted&&$('hello').classList.contains('in')){tfHinted=true;setTimeout(()=>{applyT();tf.classList.add('tfhint');tfi.textContent=matchMedia('(pointer:coarse)').matches?'Drag me, or pinch and twist':'Drag me, or pull a handle';tfi.style.transform=`translate(0px,${f1(-34)}px)`;tfi.classList.add('on');setTimeout(()=>{tf.classList.remove('tfhint');if(!op)tfi.classList.remove('on')},2600)},700)}}).observe($('hello'),{attributes:true,attributeFilter:['class']});
 
 /* ---------- parallax ---------- */
 const par=[...document.querySelectorAll('[data-speed]')];
