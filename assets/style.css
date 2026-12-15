@@ -477,3 +477,9 @@ button{font:inherit;color:inherit}
 /* puzzle outline a touch heavier on larger screens */
 @media (min-width:601px){.pz .fg{stroke-width:4}.gh path{stroke-width:2.5}}
 .vic:focus{outline:none}
+
+/* phones: a smaller intro so the notes and puzzle stay closer to the first screen */
+@media (max-width:600px){.hero .lede{font-size:15px;line-height:1.55}}
+
+/* phones: the intro is long, so set it a step smaller */
+@media (max-width:600px){.hero .lede{font-size:15.5px;line-height:1.55}}
