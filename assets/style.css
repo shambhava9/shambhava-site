@@ -459,3 +459,6 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){.folio,.fa,.fx,.famb{transition:none}}
 
 @media (pointer:coarse){.tfb i{width:16px;height:16px;margin:-8px 0 0 -8px}.tfb u{width:42px;height:42px;margin:-21px 0 0 -21px}}
+
+/* notes that now have only a title: centre it on the paper */
+.leftcol .paper.sn{display:flex;flex-direction:column;justify-content:center}
