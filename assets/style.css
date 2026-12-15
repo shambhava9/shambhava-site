@@ -6,7 +6,7 @@
    IDEA a printed riso zine with a game menu inside it: two-ink dithered paper, a signed title page, menus with a selection cursor, an inventory of hobbies
    PICTURE the hand-signed name and a jigsaw of the name you can pull apart; a knight you can drag; photo slots as moving shapes
    COLOUR professional: white paper, riso blue, ink; personal: riso yellow, pink, orange, purple, mint; ink #1B1B3A
-   TYPE professional: Young Serif titles + Zen Kaku Gothic New; personal: Dela Gothic One + M PLUS Rounded 1c; signature: a hand-drawn single-line path
+   TYPE professional: Young Serif titles + Zen Kaku Gothic New; personal: Dela Gothic One + Zen Kaku Gothic New; handwriting on notes: Caveat; signature: a hand-drawn single-line path
    LAYOUT full-screen scenes, 1180px content, two columns on laptop, one on phone */
 :root{--ink:#1B1B3A;--yellow:#FFEC8B;--sun:#FDE080;--blue:#C4DCF7;--blue2:#B2CDEE;--pink:#FABAD8;--orange:#F9BB96;--purple:#806BAF;--purple2:#68579D;--aqua:#9DE0EA;--mint:#AFEAE5;--white:#FFFFFF;--g:max(5vw,16px);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -70,7 +70,7 @@ button{font:inherit;color:inherit}
 .interests p{margin:0;font-size:16px}
 
 /* personal register */
-.per{font-family:"M PLUS Rounded 1c",system-ui,sans-serif;font-weight:500}
+.per{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-weight:500}
 .title{margin:0 0 clamp(28px,4.5vw,56px);font:400 clamp(54px,10vw,148px)/.95 "Dela Gothic One","Arial Black",sans-serif;letter-spacing:-.01em}
 .title span{display:inline-block;transform-origin:50% 100%}
 .title span.j{animation:boing .7s cubic-bezier(.3,1.5,.5,1)}
@@ -79,7 +79,7 @@ button{font:inherit;color:inherit}
 .per .lede{font-size:clamp(19px,1.75vw,22px);line-height:1.65;margin:0}
 
 /* hero */
-.hero{height:100svh;min-height:640px;overflow:hidden;font-family:"M PLUS Rounded 1c",system-ui,sans-serif;font-weight:500}
+.hero{height:100svh;min-height:640px;overflow:hidden;font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-weight:500}
 .intro{position:relative;padding:clamp(92px,14svh,140px) var(--g) 0;max-width:1180px;margin:0 auto;pointer-events:none}
 .intro>*{pointer-events:auto}
 .hiline{margin:0 0 14px;font:400 clamp(30px,4.2vw,54px)/1.2 "Dela Gothic One","Arial Black",sans-serif}
@@ -153,7 +153,7 @@ button{font:inherit;color:inherit}
 @keyframes vicIn{from{transform:translate(-50%,-30%) scale(.55) rotate(-4deg);opacity:0}}
 .vic .who{position:absolute;top:-19px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font:400 15px/1 "Dela Gothic One","Arial Black",sans-serif;padding:9px 16px 10px;border-radius:999px;white-space:nowrap}
 .vic .dev{margin:0;font:400 clamp(54px,8vw,82px)/1.25 "Tiro Devanagari Hindi","Noto Serif Devanagari","Kohinoor Devanagari","Mangal",serif}
-.vic .nm{margin:0;font:700 34px/1 "Caveat","Comic Sans MS",cursive}
+.vic .nm{margin:0;font:400 30px/1.1 "Young Serif",Georgia,serif}
 .vic .ipa{margin:12px auto 0;font:500 19px/1.4 "Zen Kaku Gothic New","Noto Sans","Segoe UI",system-ui,sans-serif}
 .vic .ipa span{display:block;font-size:16px;font-weight:700;opacity:.8}
 .vic .mean{margin:12px auto 18px;font-size:17px;font-weight:700}
@@ -190,7 +190,7 @@ button{font:inherit;color:inherit}
 .ph::before{content:"";position:absolute;inset:-60%;background:repeating-linear-gradient(135deg,var(--c1,var(--pink)) 0 14px,transparent 14px 34px,var(--c2,var(--yellow)) 34px 48px,transparent 48px 68px);z-index:-1;animation:drift 9s linear infinite}
 @keyframes drift{to{transform:translateX(96.17px)}}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cap{position:absolute;left:10px;bottom:10px;z-index:2;background:var(--ink);color:#fff;padding:4px 10px 5px;border-radius:999px;font:700 13px/1.3 "M PLUS Rounded 1c",system-ui,sans-serif}
+.cap{position:absolute;left:10px;bottom:10px;z-index:2;background:var(--ink);color:#fff;padding:4px 10px 5px;border-radius:999px;font:700 13px/1.3 "Zen Kaku Gothic New",system-ui,sans-serif}
 .toy:hover{animation:wiggle .7s cubic-bezier(.3,1.4,.5,1)}
 @keyframes wiggle{0%,100%{transform:none}25%{transform:rotate(-4deg) scale(1.03)}55%{transform:rotate(3deg) scale(1.02)}80%{transform:rotate(-1.5deg)}}
 .shot{position:relative;justify-self:end;width:min(100%,330px);aspect-ratio:4/5}
@@ -405,7 +405,7 @@ button{font:inherit;color:inherit}
 .paper:not(.soon):hover b,.paper:not(.soon):focus-visible b{background-size:100% 46%}
 .p-per{--hl:rgba(245,158,201,.5)}
 .sn-j{--hl:rgba(130,216,213,.85)}
-.nhint{position:absolute;left:50%;top:-34px;z-index:2;transform:translate(-50%,4px);white-space:nowrap;background:var(--ink);color:#fff;font:700 12px/1 "M PLUS Rounded 1c",system-ui,sans-serif;padding:6px 10px 7px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s}
+.nhint{position:absolute;left:50%;top:-34px;z-index:2;transform:translate(-50%,4px);white-space:nowrap;background:var(--ink);color:#fff;font:700 12px/1 "Zen Kaku Gothic New",system-ui,sans-serif;padding:6px 10px 7px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s}
 .paper:hover .nhint{opacity:1;transform:translate(-50%,0)}
 .paper.peel .nhint{opacity:0}
 @media (max-width:600px){.nhint{display:none}}
@@ -451,7 +451,7 @@ button{font:inherit;color:inherit}
 .fcard .ph{position:absolute;inset:0}
 .fcard img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .fbar{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,28px);padding-top:clamp(14px,2.4vh,24px)}
-.fcap{margin:0;min-width:min(260px,50vw);display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;font:700 16px/1.3 "M PLUS Rounded 1c",system-ui,sans-serif;text-align:center}
+.fcap{margin:0;min-width:min(260px,50vw);display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;font:700 16px/1.3 "Zen Kaku Gothic New",system-ui,sans-serif;text-align:center}
 .fcount{opacity:.65;font-size:13px;font-variant-numeric:tabular-nums}
 .fa,.fx{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);cursor:pointer;box-shadow:0 8px 18px -8px rgba(0,0,0,.5);transition:transform .3s cubic-bezier(.3,1.8,.5,1),background .2s}
 .fa svg,.fx svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
