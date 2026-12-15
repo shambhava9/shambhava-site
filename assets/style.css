@@ -77,15 +77,15 @@ button{font:inherit;color:inherit}
 
 /* hero */
 .hero{height:100svh;min-height:640px;overflow:hidden;font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-weight:500}
-.intro{position:relative;padding:clamp(92px,14svh,140px) var(--g) 0;max-width:1180px;margin:0 auto;pointer-events:none}
+.intro{position:relative;padding:clamp(84px,12svh,124px) var(--g) 0;max-width:1180px;margin:0 auto;pointer-events:none}
 .intro>*{pointer-events:auto}
-.hiline{margin:0 0 clamp(14px,2vw,26px);font:400 clamp(30px,min(6.2vw,9vh),86px)/1.15 "Dela Gothic One","Arial Black",sans-serif}
+.hiline{margin:0 0 clamp(4px,.8vw,12px);font:400 clamp(30px,min(6.2vw,9vh),86px)/1.15 "Dela Gothic One","Arial Black",sans-serif}
 .hiline .w{white-space:nowrap;margin-right:.25em}
 .sigwrap{display:inline-block;cursor:pointer}
 .sig{display:inline-block;height:2.5em;width:calc(2.5em*470/150);vertical-align:-.7em;overflow:visible}
 .sig .st{fill:none;stroke:var(--ink);stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
 .js .sig .st{stroke-dashoffset:1;opacity:0}
-.hero .lede{font-size:clamp(18px,1.6vw,21px);line-height:1.65;margin:0;max-width:30em}
+.hero .lede{font-size:clamp(17px,1.35vw,19px);line-height:1.6;margin:0;max-width:34em}
 @media (min-width:900px){.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:center}.hiline{grid-column:1/-1}}
 .go{display:flex;gap:clamp(20px,2.6vw,34px);margin-top:30px;flex-wrap:wrap;align-items:flex-start}
 .paper{position:relative;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;width:clamp(148px,12.5vw,172px);padding:20px 15px 15px;text-decoration:none;color:var(--ink);background:#fff;transform-origin:50% 6px;will-change:transform;box-shadow:0 1px 1px rgba(27,27,58,.14),0 14px 16px -12px rgba(27,27,58,.6)}

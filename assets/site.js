@@ -248,9 +248,12 @@ P.forEach(p=>p.inner.addEventListener('animationend',()=>p.inner.classList.remov
 function build(){
   const W=hero.clientWidth,H=hero.clientHeight;
   const all=P.map((_,i)=>i),half=Math.floor(P.length/2),rows=[all],maxN=Math.max(...rows.map(r=>r.length));
-  const h=Math.min(W*(W<640?.94:.76)/(maxN*1.12+.42),H*.15,112),w=h*1.12,m=h*.21,floor=H-58;geo={w,h,m};POP=Math.min(64,Math.max(34,h*1.1));
+  // the puzzle sits on the same column as the text above it: same left and right edges
+  const ib=hero.querySelector('.intro'),cs=getComputedStyle(ib),hr0=hero.getBoundingClientRect(),ir=ib.getBoundingClientRect();
+  const colL=ir.left-hr0.left+parseFloat(cs.paddingLeft),colW=ib.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  const h=Math.min(colW/(maxN*1.12),H*.15,112),w=h*1.12,m=h*.21,floor=H-58;geo={w,h,m};POP=Math.min(64,Math.max(34,h*1.1));
   rows.forEach((row,ri)=>{
-    const fb=rows.length-1-ri,y=floor-h/2-fb*(h+16),x0=(W-row.length*w)/2;
+    const fb=rows.length-1-ri,y=floor-h/2-fb*(h+16),x0=colL;
     row.forEach((i,k)=>{
       const Rt=k<row.length-1?(k%2?-1:1):0,L=k>0?-((k-1)%2?-1:1):0,p=P[i];
       p.home={x:x0+k*w+w/2,y};const d=piecePath(w,h,L,Rt),vb=`${f1(-m)} 0 ${f1(w+2*m)} ${f1(h)}`;
