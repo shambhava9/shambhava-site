@@ -41,7 +41,7 @@ const SITE = {
     spelled: 'Shambhav(a)',            // letters in ( ) are shown faded and crossed out: silent
     ipa: '/ʃaːm.bʱəʋ/',
     soundsLike: 'The *a* at the end is silent, so it’s pronounced “sha-mbuff”.',
-    meaning: 'My name is derived from *Shambhu*, an epithet of Lord Shiva in Hinduism. My mother chose it, and funnily enough, *Shambhu* is also the nickname I’ve gone by back home.',
+    meaning: 'My name is derived from *Shambhu*, an epithet of *Lord Shiva* in Hinduism. My mother chose it, and funnily enough, *Shambhu* is also the nickname I’ve gone by back home.',
   },
 
   /* ---------- Front page ---------- */
