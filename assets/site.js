@@ -15,6 +15,7 @@ if(typeof SITE==='undefined'){
 }
 if(typeof POSTS==='undefined')document.body.insertAdjacentHTML('beforeend','<div class="cfgerr">posts.js has a typo, so the journal is empty for now. It’s usually a missing comma, quote or backtick near the last post you edited.</div>');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inline=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,a,u)=>`<a href="${u}">${a}</a>`);
 /* coming-soon mode and hidden sections (content.js: comingSoon, hidden) */
 let PREVIEW=location.hash==='#preview';
 try{if(PREVIEW)sessionStorage.setItem('preview','1');PREVIEW=PREVIEW||sessionStorage.getItem('preview')==='1'}catch(_){}
@@ -27,9 +28,9 @@ if(SOON){
 }
 if(SITE.comingSoon&&PREVIEW)document.body.insertAdjacentHTML('beforeend','<div class="pvbadge">Preview mode: visitors only see the front page</div>');
 const get=path=>path.split('.').reduce((o,k)=>o==null?o:o[k],SITE);
-document.querySelectorAll('[data-c]').forEach(el=>{const v=get(el.dataset.c);if(v!=null)el.textContent=v});
+document.querySelectorAll('[data-c]').forEach(el=>{const v=get(el.dataset.c);if(v!=null)el.innerHTML=inline(v)});
 document.querySelectorAll('[data-img]').forEach(el=>{const v=get(el.dataset.img);if(v)el.dataset.src=v});
-$('vicT').textContent=(SITE.name.full||'').split(' ')[0];
+{const sp=SITE.name.spelled||(SITE.name.full||'').split(' ')[0];$('vicT').innerHTML=esc(sp).replace(/\(([^)]*)\)/g,'<span class="silent" title="silent">$1</span>')}
 const link=(l,cls)=>`<a class="${cls}" href="${esc(l.url)}"><span>${esc(l.label)}</span></a>`;
 $('workLinks').innerHTML=(SITE.work.links||[]).map(l=>link(l,'pbtn')).join('');
 $('cvBtn').href=SITE.cv.file||'files/cv.pdf';
@@ -45,7 +46,6 @@ $('contactPersonal').innerHTML=(SITE.contact.personal||[]).map(key).join('');
 const BLOG=(typeof POSTS!=='undefined'&&!HIDE.includes('journal')?POSTS:[]).filter(p=>p&&p.slug&&p.title&&!p.draft).map(p=>({tags:[],summary:'',cover:'',...p,body:String(p.body||'')})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 const fmtD=(d,short)=>{const[y,m,day]=String(d||'').split('-').map(Number);if(!y)return '';const o={month:short?'short':'long',year:'numeric'};if(day&&!short)o.day='numeric';return new Date(y,(m||1)-1,day||1).toLocaleDateString('en-US',o)};
 const mins=p=>Math.max(1,Math.round(p.body.split(/\s+/).length/200));
-const inline=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,a,u)=>`<a href="${u}">${a}</a>`);
 const md=src=>src.trim().split(/\n\s*\n/).map(block=>{
   const t=block.trim(),img=t.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
   if(img)return `<figure><img src="${esc(img[2])}" alt="${esc(img[1])}" loading="lazy">${img[1]?`<figcaption>${esc(img[1])}</figcaption>`:''}</figure>`;

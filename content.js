@@ -6,6 +6,7 @@
    - Text goes between quotes: 'like this'. If your text contains an
      apostrophe, use straight double quotes instead: "it's fine".
    - Every item in a list ends with a comma.
+   - In any text: *italic*, **bold**, [link text](https://example.com).
    - Photos: put the image in the images/ folder, then write its path,
      for example  image: 'images/friends.jpg'.
      Leave it as '' (empty) to show the animated placeholder instead.
@@ -34,10 +35,13 @@ const SITE = {
   name: {
     full: 'Shambhava Sood',            // used in the nav and to bold you in author lists
     puzzle: 'SHAMBHAVA',               // the jigsaw on the front page (capital letters)
+    // The name trivia card that pops up when the puzzle is solved.
+    // It reads top to bottom: how it's written, how it's said, what it means.
     devanagari: 'शाम्भव',
+    spelled: 'Shambhav(a)',            // letters in ( ) are shown faded and crossed out: silent
     ipa: '/ʃaːm.bʱəʋ/',
-    soundsLike: 'said like “sha-mbuff”',
-    meaning: 'A name for Lord Shiva in Hinduism.',
+    soundsLike: 'The *a* at the end is silent, so it’s pronounced “sha-mbuff”.',
+    meaning: 'My name is derived from *Shambhu*, an epithet of Lord Shiva in Hinduism. My mother chose it, and funnily enough, *Shambhu* is also the nickname I’ve gone by back home.',
   },
 
   /* ---------- Front page ---------- */
