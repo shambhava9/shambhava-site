@@ -8,7 +8,7 @@
    COLOUR professional: white paper, riso blue, ink; personal: riso yellow, pink, orange, purple, mint; ink #1B1B3A
    TYPE professional: Young Serif titles + Zen Kaku Gothic New; personal: Dela Gothic One + Zen Kaku Gothic New; handwriting on notes: Caveat; signature: a hand-drawn single-line path
    LAYOUT full-screen scenes, 1180px content, two columns on laptop, one on phone */
-:root{--ink:#1B1B3A;--yellow:#FFEC8B;--sun:#FDE080;--blue:#C4DCF7;--blue2:#B2CDEE;--pink:#FABAD8;--orange:#F9BB96;--purple:#806BAF;--purple2:#68579D;--aqua:#9DE0EA;--mint:#AFEAE5;--white:#FFFFFF;--g:max(5vw,16px);color-scheme:light}
+:root{--ink:#1B1B3A;--yellow:#FFEC8B;--sun:#FDE080;--blue:#C4DCF7;--blue2:#B2CDEE;--pink:#FABAD8;--orange:#F9BB96;--purple:#7862A8;--purple2:#68579D;--aqua:#9DE0EA;--mint:#AFEAE5;--white:#FFFFFF;--g:max(5vw,16px);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--yellow);color:var(--ink);font:17px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -44,9 +44,9 @@ button{font:inherit;color:inherit}
 .menu{list-style:none;margin:0;padding:0 0 0 30px;position:relative}
 .menu li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:2px 20px;padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
 .menu li:last-child{border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent)}
-.menu .when{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px;opacity:.8}
+.menu .when{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px}
 .menu b{display:block;font-weight:700;font-size:17px;line-height:1.45}
-.menu span.d{display:block;font-size:16px;line-height:1.55;opacity:.9}
+.menu span.d{display:block;font-size:16px;line-height:1.55}
 .cur{position:absolute;left:2px;top:0;width:0;height:0;border-left:10px solid currentColor;border-top:6.5px solid transparent;border-bottom:6.5px solid transparent;opacity:0;transition:top .28s cubic-bezier(.3,1.5,.5,1),opacity .2s;pointer-events:none;animation:nudge .8s ease-in-out infinite alternate}
 @keyframes nudge{to{margin-left:5px}}
 .cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,80px)}
@@ -110,9 +110,9 @@ button{font:inherit;color:inherit}
 .paper.p-per small{font:600 18px/1.15 "Caveat","Comic Sans MS",cursive;margin-top:6px}
 .tape{position:absolute;top:-12px;left:50%;width:72px;height:24px;margin-left:-36px;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(27,27,58,.06);transform:rotate(-4deg)}
 .p-per .tape{transform:rotate(5deg)}
-.paper .lab{display:block;font-size:12px;font-weight:800;margin-bottom:8px;opacity:.7}
+.paper .lab{display:block;font-size:13px;font-weight:700;margin-bottom:8px;opacity:.85}
 .p-pro b{display:block;font:400 clamp(18px,1.55vw,21px)/1.15 "Young Serif",Georgia,serif}
-.paper small{display:block;margin-top:8px;font-size:13px;font-weight:700}
+.paper small{display:block;margin-top:8px;font-size:14px;font-weight:700}
 .play{position:absolute;inset:0;z-index:3;pointer-events:none}
 .play .pz{pointer-events:auto}
 .pz,.gh{position:absolute;left:0;top:0}
@@ -402,7 +402,7 @@ button{font:inherit;color:inherit}
 .paper:not(.soon):hover b,.paper:not(.soon):focus-visible b{background-size:100% 46%}
 .p-per{--hl:rgba(245,158,201,.5)}
 .sn-j{--hl:rgba(130,216,213,.85)}
-.nhint{position:absolute;left:50%;top:-34px;z-index:2;transform:translate(-50%,4px);white-space:nowrap;background:var(--ink);color:#fff;font:700 12px/1 "Zen Kaku Gothic New",system-ui,sans-serif;padding:6px 10px 7px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s}
+.nhint{position:absolute;left:50%;top:-34px;z-index:2;transform:translate(-50%,4px);white-space:nowrap;background:var(--ink);color:#fff;font:700 13px/1 "Zen Kaku Gothic New",system-ui,sans-serif;padding:6px 10px 7px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s}
 .paper:hover .nhint{opacity:1;transform:translate(-50%,0)}
 .paper.peel .nhint{opacity:0}
 @media (max-width:600px){.nhint{display:none}}
