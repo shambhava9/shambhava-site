@@ -469,3 +469,11 @@ button{font:inherit;color:inherit}
 
 /* \n\n in content.js text: a break with a half-line pause */
 .pgap{display:block;height:.55em}
+
+/* front page: notes set on a slight diagonal, left lower, right higher */
+.go .p-pro{margin-top:clamp(16px,min(2.8vw,4vh),40px)}
+.go .p-per{margin-top:0}
+@media (max-width:600px){.go .p-pro{margin-top:16px}}
+/* puzzle outline a touch heavier on larger screens */
+@media (min-width:601px){.pz .fg{stroke-width:4}.gh path{stroke-width:2.5}}
+.vic:focus{outline:none}

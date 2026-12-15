@@ -251,7 +251,9 @@ function build(){
   // the puzzle sits on the same column as the text above it: same left and right edges
   const ib=hero.querySelector('.intro'),cs=getComputedStyle(ib),hr0=hero.getBoundingClientRect(),ir=ib.getBoundingClientRect();
   const colL=ir.left-hr0.left+parseFloat(cs.paddingLeft),colW=ib.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
-  const h=Math.min(colW/(maxN*1.12),H*.15,112),w=h*1.12,m=h*.21,floor=H-58;geo={w,h,m};POP=Math.min(64,Math.max(34,h*1.1));
+  // the puzzle sits a fixed gap under the notes, never lower than the bottom of the screen
+  const h=Math.min(colW/(maxN*1.12),H*.15,112),w=h*1.12,m=h*.21,below=ir.bottom-hr0.top+Math.max(36,Math.min(72,H*.07))+h,floor=Math.min(H-58,below);geo={w,h,m};
+  const hintEl=$('reset')?.parentElement;if(hintEl){hintEl.style.top=f1(floor+10)+'px';hintEl.style.bottom='auto'}POP=Math.min(64,Math.max(34,h*1.1));
   rows.forEach((row,ri)=>{
     const fb=rows.length-1-ri,y=floor-h/2-fb*(h+16),x0=colL;
     row.forEach((i,k)=>{
@@ -313,7 +315,7 @@ function seat(p,byUser){
 const vic=$('vic'),scrim=$('scrim');document.body.append(scrim,vic);
 function celebrate(byUser){
   P.forEach((q,k)=>setTimeout(()=>{cls(q.inner,'jig');burst(q.home.x,q.home.y-geo.h*.3)},140+k*70));
-  if(byUser)setTimeout(()=>{$('scrim').classList.add('on');vic.hidden=false;cls(vic,'on');const r=vic.getBoundingClientRect(),h=hero.getBoundingClientRect();if(r.bottom>0&&r.top<h.bottom)for(let k=0;k<3;k++)setTimeout(()=>burst(r.left-h.left+r.width*(.2+.3*k),r.top-h.top+10),k*90);if(matchMedia('(hover:hover)').matches)$('vicX').focus({preventScroll:true})},140+P.length*70);
+  if(byUser)setTimeout(()=>{$('scrim').classList.add('on');vic.hidden=false;cls(vic,'on');const r=vic.getBoundingClientRect(),h=hero.getBoundingClientRect();if(r.bottom>0&&r.top<h.bottom)for(let k=0;k<3;k++)setTimeout(()=>burst(r.left-h.left+r.width*(.2+.3*k),r.top-h.top+10),k*90);vic.focus({preventScroll:true})},140+P.length*70);
 }
 const hideVic=()=>{vic.hidden=true;$('scrim').classList.remove('on')};
 $('vicX').addEventListener('click',hideVic);
