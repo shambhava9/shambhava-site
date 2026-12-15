@@ -6,7 +6,8 @@
    - Text goes between quotes: 'like this'. If your text contains an
      apostrophe, use straight double quotes instead: "it's fine".
    - Every item in a list ends with a comma.
-   - In any text: *italic*, **bold**, [link text](https://example.com).
+   - In any text: *italic*, **bold**, [link text](https://example.com),
+     and \n for a line break.
    - Photos: put the image in the images/ folder, then write its path,
      for example  image: 'images/friends.jpg'.
      Leave it as '' (empty) to show the animated placeholder instead.
@@ -46,7 +47,7 @@ const SITE = {
 
   /* ---------- Front page ---------- */
   hero: {
-    intro: 'A fourth-year undergraduate at Science Tokyo, researching how students learn with AI. One half of this site is my research and CV. The other half is chess, posters, photos and writing.',
+    intro: 'A fourth-year undergraduate student at the Institute of Science Tokyo, currently researching student-AI interactions.\nThough that’s hardly the complete picture. Think of this website as a convergence of my A-side and B-side: the professional and the personal, the pre- and post-9-to-5 versions of me. Explore various facets of my life and get to know “Shambhava” better.',
     professionalNote: { label: 'Professional', title: 'Research and CV', small: 'Papers, roles and links' },
     personalNote:     { label: 'Personal',     title: 'Life and photos', small: 'Chess, posters and writing' },
   },
