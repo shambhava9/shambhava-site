@@ -47,7 +47,7 @@ const SITE = {
 
   /* ---------- Front page ---------- */
   hero: {
-    intro: 'A fourth-year undergraduate student at the Institute of Science Tokyo, currently researching student-AI interactions.\n\nThough that’s hardly the complete picture. Think of this website as a convergence of my A-side and B-side: the professional and the personal, the pre- and post-9-to-5 versions of me. Explore various facets of my life and get to know “Shambhava” better.',
+    intro: 'A fourth-year undergraduate student at the Institute of Science Tokyo, currently researching student-AI interactions.\n\nThough that’s hardly the complete picture. Think of this website as a convergence of my **A-side** and **B-side**: the professional and the personal, the pre- and post-9-to-5 versions of me. Explore various facets of my life and get to know “Shambhava” better.',
     professionalNote: { label: 'Professional', title: 'Research and CV', small: 'Papers, roles and links' },
     personalNote:     { label: 'Personal',     title: 'Life and photos', small: 'Chess, posters and writing' },
   },
