@@ -246,13 +246,21 @@ const norm=a=>{a%=Math.PI*2;return a>Math.PI?a-Math.PI*2:a<-Math.PI?a+Math.PI*2:
 const cls=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
 P.forEach(p=>p.inner.addEventListener('animationend',()=>p.inner.classList.remove('pop','click','jig')));
 function build(){
-  const W=hero.clientWidth,H=hero.clientHeight;
+  hero.style.minHeight='';const W=hero.clientWidth;let H=hero.clientHeight;
   const all=P.map((_,i)=>i),half=Math.floor(P.length/2),rows=[all],maxN=Math.max(...rows.map(r=>r.length));
   // the puzzle sits on the same column as the text above it: same left and right edges
   const ib=hero.querySelector('.intro'),cs=getComputedStyle(ib),hr0=hero.getBoundingClientRect(),ir=ib.getBoundingClientRect();
   const colL=ir.left-hr0.left+parseFloat(cs.paddingLeft),colW=ib.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
   // the puzzle sits a fixed gap under the notes, never lower than the bottom of the screen
-  const h=Math.min(colW/(maxN*1.12),H*.15,112),w=h*1.12,m=h*.21,below=ir.bottom-hr0.top+Math.max(36,Math.min(72,H*.07))+h,floor=Math.min(H-58,below);geo={w,h,m};
+  // the loose piece starts tilted and raised about 0.6 of a piece above the row, so leave room for it
+  // under the notes; on short screens shrink the pieces rather than let it touch the notes
+  const top0=ir.bottom-hr0.top;let avail=H-58-top0;
+  let h=Math.min(colW/(maxN*1.12),H*.15,112);
+  if(avail<h*1.6+20){
+    // phones: let the front page grow taller so the puzzle sits under the notes, never behind them
+    if(W<640){hero.style.minHeight=Math.ceil(top0+h*1.6+20+58)+'px';H=hero.clientHeight}
+    else h=Math.max(40,(avail-20)/1.6)}
+  const w=h*1.12,m=h*.21,gap=Math.max(h*.6+20,Math.min(80,H*.08)),floor=Math.min(H-58,top0+gap+h);geo={w,h,m};
   const hintEl=$('reset')?.parentElement;if(hintEl){hintEl.style.top=f1(floor+10)+'px';hintEl.style.bottom='auto'}POP=Math.min(64,Math.max(34,h*1.1));
   rows.forEach((row,ri)=>{
     const fb=rows.length-1-ri,y=floor-h/2-fb*(h+16),x0=colL;
