@@ -157,7 +157,7 @@ const SITE = {
       { image: '', caption: 'Next poster' },
     ],
     // The note under the text. It opens the portfolio viewer below.
-    more: { label: 'Portfolio', title: 'See more posters' },
+    more: { title: 'See more posters' },
     // Everything shown in the portfolio viewer, in order. It loops round.
     // Put the files in /images and write e.g. image: 'images/poster-3.jpg'.
     // Empty image = striped placeholder. Remove the whole list to show just the posters above.
