@@ -15,7 +15,7 @@ if(typeof SITE==='undefined'){
 }
 if(typeof POSTS==='undefined')document.body.insertAdjacentHTML('beforeend','<div class="cfgerr">posts.js has a typo, so the journal is empty for now. It’s usually a missing comma, quote or backtick near the last post you edited.</div>');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const inline=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,a,u)=>`<a href="${u}">${a}</a>`).replace(/\n/g,'<br>');
+const inline=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,a,u)=>`<a href="${u}">${a}</a>`).replace(/\n\s*\n/g,'<span class="pgap"></span>').replace(/\n/g,'<br>');
 /* coming-soon mode and hidden sections (content.js: comingSoon, hidden) */
 let PREVIEW=location.hash==='#preview';
 try{if(PREVIEW)sessionStorage.setItem('preview','1');PREVIEW=PREVIEW||sessionStorage.getItem('preview')==='1'}catch(_){}

@@ -466,3 +466,6 @@ button{font:inherit;color:inherit}
 
 /* notes that now have only a title: centre it on the paper */
 .leftcol .paper.sn{display:flex;flex-direction:column;justify-content:center}
+
+/* \n\n in content.js text: a break with a half-line pause */
+.pgap{display:block;height:.55em}
