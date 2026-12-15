@@ -28,9 +28,6 @@ button{font:inherit;color:inherit}
 .scene{position:relative;min-height:100svh;background:var(--c1);color:var(--sink)}
 .js .scene{background:none}
 .wrap{max-width:1180px;margin:0 auto;padding:clamp(110px,16vh,170px) var(--g) clamp(80px,12vh,140px)}
-.js .r{opacity:0;transform:translateY(44px);transition:opacity .5s ease,transform .85s cubic-bezier(.16,.8,.2,1);transition-delay:calc(var(--i,0)*80ms)}
-.js .in .r{opacity:1;transform:none}
-.js .scene:not(.in) .r{transition-duration:.2s;transition-delay:0s}
 .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
 .note{font-size:14px;margin:16px 0 0;opacity:.8}
 
@@ -377,7 +374,7 @@ button{font:inherit;color:inherit}
 .links a{border-radius:24px}
 }
 @media (prefers-reduced-motion:reduce){
-.js .r{opacity:1;transform:none;transition:none}
+
 .bar .fill,.tg i,.piece,.links a,.slot,.pbtn,.tip,.pi,.paper::after{transition:none}
 .ph::before,.pi.pop,.pi.click,.pi.jig,.page.place,.page.tearing,.bit,.toy:hover,.title span.j,.piece.hop span,.cur,.dlg .next i,.slot.sel::after{animation:none}
 .tg i,.in .tg i{transform:scale(0)}
