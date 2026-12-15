@@ -82,7 +82,7 @@ button{font:inherit;color:inherit}
 .hero{height:100svh;min-height:640px;overflow:hidden;font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-weight:500}
 .intro{position:relative;padding:clamp(92px,14svh,140px) var(--g) 0;max-width:1180px;margin:0 auto;pointer-events:none}
 .intro>*{pointer-events:auto}
-.hiline{margin:0 0 14px;font:400 clamp(30px,4.2vw,54px)/1.2 "Dela Gothic One","Arial Black",sans-serif}
+.hiline{margin:0 0 clamp(14px,2vw,26px);font:400 clamp(30px,min(6.2vw,9vh),86px)/1.15 "Dela Gothic One","Arial Black",sans-serif}
 .hiline .w{white-space:nowrap;margin-right:.25em}
 .sigwrap{display:inline-block;cursor:pointer}
 .sig{display:inline-block;height:2.5em;width:calc(2.5em*470/150);vertical-align:-.7em;overflow:visible}
